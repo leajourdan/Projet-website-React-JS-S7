@@ -1,0 +1,21 @@
+# Projet-2024
+
+> [!IMPORTANT]
+> Avant le dépôt final, modifiez le fichier *identite.txt*.\
+> La première ligne contient le nom du premier membre du groupe.\
+> La deuxième ligne contient le prénom du premier membre du groupe.\
+> La troisième ligne contient un chiffre (1, 2, 3 ou 4) correspondant au groupe du premier membre du groupe.
+> La quatrième ligne contient le nom du deuxième membre du groupe.\
+> La cinquième ligne contient le prénom du deuxième membre du groupe.\
+> La sixième ligne contient un chiffre (1, 2, 3 ou 4) correspondant au groupe du deuxième membre du groupe.
+>
+> Ne déplacez pas le fichier
+
+```txt
+Nativel-Fontaine
+Gabriel
+1
+Audrix
+Simon
+1
+```
