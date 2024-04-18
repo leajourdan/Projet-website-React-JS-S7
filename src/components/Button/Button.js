@@ -1,18 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Button.css";
-function Button(props){
-      const button = document.querySelector(".button");
-  function activate(e){
-    e.preventDefault
-    button.classList.add("animate");
-    setTimeout(() => {
-      button.classList.remove("animate");
-    }, 600);
-  }
-      
-  
-  
-  return (<button className="button" onClick={activate}>{props.nom}</button>)
 
-};
+function Button(props) {
+  const [active, setActive] = useState(false); // État local pour gérer l'activation du bouton
+
+  // Fonction pour gérer le clic sur le bouton
+  const handleClick = () => {
+    // Activer le bouton et définir la classe "button activate"
+    setActive(true);
+
+    // Définir un délai pour désactiver le bouton après 600 ms (0.6 seconde)
+    setTimeout(() => {
+      setActive(false);
+    }, 600);
+  };
+
+  // Déterminer la classe CSS en fonction de l'état "active"
+  const buttonClass = active ? "button animate" : "button";
+
+  return (
+    <button className={buttonClass} type={props.type} onClick={handleClick}>
+      {props.nom}
+    </button>
+  );
+}
+
 export default Button;
