@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="imgslider.css" />
+  </head>
+  <body>
+    <!-- Image Slider Start -->
+    <div class="slider">
+      <div class="slides">
+        
+        <!-- Radio Buttons for Navigation -->
+        <input type="radio" name="radio-btn" id="radio1" />
+        <input type="radio" name="radio-btn" id="radio2" />
+        <input type="radio" name="radio-btn" id="radio3" />
+        <input type="radio" name="radio-btn" id="radio4" />
+
+    
+      <!-- Slide Images with Overlay Button -->
+      <div class="slide first" onmouseover="showButton(this)" onmouseout="hideButton(this)">
+        <img src="Breakfast.jpeg" alt="Breakfast" />
+        <div class="overlay-button">
+          <button onclick="goToPage()">Réserver un hotel</button>
+        </div>
+      </div>
+      <div class="slide" onmouseover="showButton(this)" onmouseout="hideButton(this)">
+        <img src="Tickets.jpeg" alt="Tickets" />
+        <div class="overlay-button">
+          <button onclick="goToPage()">Billets</button>
+        </div>
+      </div>
+      <div class="slide" onmouseover="showButton(this)" onmouseout="hideButton(this)">
+          <img src="Horaires.jpeg" alt="Horaires" />
+          <div class="overlay-button">
+          <button onclick="goToPage()">Voir les horaires</button>
+        </div>
+        </div>
+        <div class="slide" onmouseover="showButton(this)" onmouseout="hideButton(this)">
+          <img src="Chateau.jpeg" alt="Chateau" />
+          <div class="overlay-button">
+          <button onclick="goToPage()">jcp quoi ecrire</button>
+        </div>
+        </div>
+
+      
+        <!-- Automatic Navigation Buttons -->
+        <div class="navigation-auto">
+          <div class="auto-btn1"></div>
+          <div class="auto-btn2"></div>
+          <div class="auto-btn3"></div>
+          <div class="auto-btn4"></div>
+        </div>
+      </div>
+
+      <!-- Manual Navigation Buttons -->
+      <div class="navigation-manual">
+        <label for="radio1" class="manual-btn"></label>
+        <label for="radio2" class="manual-btn"></label>
+        <label for="radio3" class="manual-btn"></label>
+        <label for="radio4" class="manual-btn"></label>
+      </div>
+    </div>
+    <!-- Image Slider End -->
+    <script type="text/javascript">
+      var counter = 1;
+      setInterval(function () {
+        document.getElementById("radio" + counter).checked = true;
+        counter++;
+        if (counter > 4) {
+          counter = 1;
+        }
+      }, 5000);
+
+      function goToPage() {
+        // Construire l'URL YouTube avec l'ID de la vidéo
+        var youtubeUrl = "https://www.youtube.com";
+        window.location.href = youtubeUrl;
+        }
+
+         function showButton(slide) {
+      // Afficher le bouton associé au slide survolé
+      slide.getElementsByClassName('overlay-button')[0].style.display = 'block';
+    }
+
+    function hideButton(slide) {
+      // Masquer le bouton associé au slide lorsque la souris quitte l'image
+      slide.getElementsByClassName('overlay-button')[0].style.display = 'none';
+    }
+      
+    </script>
+  </body>
+</html>

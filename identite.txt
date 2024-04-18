@@ -1,6 +1,6 @@
-nom1
-prenom1
-groupe1
-nom2
-prenom2
-groupe2
+Jourdan
+Léa
+4
+Etcheverry
+Maxime
+2
