@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Register.css";
 import Button from "../Button/Button";
 
+
 function Register(props) {
   return (
     <div className="register">
@@ -33,3 +34,4 @@ function Register(props) {
 }
 
 export default Register;
+// Finir les messages d'erreur
