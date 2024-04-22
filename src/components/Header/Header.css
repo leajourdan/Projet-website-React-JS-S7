@@ -1,0 +1,12 @@
+h1 {
+  text-align: center;
+}
+
+h1 a {
+  text-decoration: none;
+}
+.button {
+  position: absolute;
+  right: 0;
+  top: 0;
+}

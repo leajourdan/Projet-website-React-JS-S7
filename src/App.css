@@ -1,16 +1,16 @@
-
-
 body {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgb(199, 156, 240);
-    overflow-x:hidden; /* bloque le scroll sur x */
-    overflow-y: scroll; /* autorise le scroll sur y*/
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(199, 156, 240);
+  overflow-x: hidden; /* bloque le scroll sur x */
+  overflow-y: scroll; /* autorise le scroll sur y*/
 }
 
-
+h1 {
+  top: 0;
+}
