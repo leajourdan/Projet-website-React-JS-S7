@@ -24,13 +24,13 @@ function Slider() {
 
 				<Slide
 					className="slide first"
-					lienImage="./Images/Breakfast.jpeg"
+					lienImage="./Images/Hotel.jpeg"
 					nom="Breakfast"
 					lienPage="https://www.youtube.com"
 				/>
 				<Slide
 					className="slide"
-					lienImage="./Images/Tickets.jpeg"
+					lienImage="./Images/Billets.jpeg"
 					nom="Billets"
 					lienPage="https://www.youtube.com"
 				/>
