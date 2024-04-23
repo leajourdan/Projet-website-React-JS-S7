@@ -8,9 +8,13 @@ function Button(props) {
   const handleClick = () => {
     // Activer le bouton et définir la classe "button activate"
     setActive(true);
+    {
+      () => (href = props.lienPage);
+    }
 
     // Définir un délai pour désactiver le bouton après 600 ms (0.6 seconde)
     setTimeout(() => {
+      setPage('form');
       setActive(false);
     }, 600);
   };

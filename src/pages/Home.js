@@ -1,10 +1,11 @@
 import "./Home.css";
 import Button from "../components/Button/Button";
 import Slider from "../components/Slider/Slider";
+import Header from "../components/Header/Header";
 function Home() {
   return (
     <div className="Home">
-      <h1>Hello world !</h1>
+      
       <Slider/>
       <h2> Histoire du parc</h2>
       <p>Blblablabla</p>
