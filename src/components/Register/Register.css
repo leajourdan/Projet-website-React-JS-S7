@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
 
-* {
+.registerdiv {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -92,9 +92,6 @@ h2 {
   transform: translateY(-120%);
 }
 
-
-
-
 .wrapper a {
   color: #efefef;
   text-decoration: none;
@@ -103,5 +100,3 @@ h2 {
 .wrapper a:hover {
   text-decoration: underline;
 }
-
-

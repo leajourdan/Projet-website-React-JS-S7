@@ -14,7 +14,7 @@ function Button(props) {
 
     // Définir un délai pour désactiver le bouton après 600 ms (0.6 seconde)
     setTimeout(() => {
-      
+      setPage("form");
       setActive(false);
     }, 600);
   };
@@ -23,9 +23,11 @@ function Button(props) {
   const buttonClass = active ? "button animate" : "button";
 
   return (
-    <button className={buttonClass} type={props.type} onClick={handleClick}>
-      {props.nom}
-    </button>
+    <div className="buttondiv">
+      <button className={buttonClass} type={props.type} onClick={handleClick}>
+        {props.nom}
+      </button>
+    </div>
   );
 }
 
