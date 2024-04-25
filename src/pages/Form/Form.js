@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Form.css";
-import Button from "../Button/Button";
+import Button from "../../components/Button/Button";
 
 function Form(props) {
   return (
