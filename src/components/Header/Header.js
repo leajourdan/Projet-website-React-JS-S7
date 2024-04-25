@@ -1,23 +1,21 @@
-import React from "react";
-
+import React, { useState } from "react";
 import "./Header.css";
 import Title from "../Title/Title";
 import Button from "../Button/Button";
 import NavLink from "../NavLink/NavLink";
 import NavBar from "../NavBar/NavBar";
-function Header() {
-   const [page, setPage] = useState("home");
+function Header({ setPage }) {
   return (
     <div className="App">
-      <div className="salut">
-        <Title />
+      <div className="hautHeader">
+        <Title setPage={setPage} />
         <Button
           nom="Mon Compte"
           className="button"
           lienPage="http://youtube.com"
         />
       </div>
-      <NavBar />
+      <NavBar setPage={setPage} />
       <hr />
     </div>
   );

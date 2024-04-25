@@ -1,18 +1,10 @@
 /* Import Google font - Poppins */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
-* {
+.buttondiv {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
-}
-body {
-  display: flex;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #f0faff;
 }
 
 .button {
@@ -43,7 +35,11 @@ body {
 }
 .button.animate::before {
   top: -70%;
-  background-image: radial-gradient(circle at center, #7d2ae8 20%, transparent 20%),
+  background-image: radial-gradient(
+      circle at center,
+      #7d2ae8 20%,
+      transparent 20%
+    ),
     radial-gradient(circle, transparent 20%, #7d2ae8 20%, transparent 30%),
     radial-gradient(circle, #7d2ae8 20%, transparent 20%),
     radial-gradient(circle, #7d2ae8 20%, transparent 20%),
@@ -56,7 +52,6 @@ body {
     10% 10%, 18% 18%;
   animation: greentopBubbles ease-in-out 0.6s forwards infinite;
 }
-
 
 @keyframes greentopBubbles {
   0% {

@@ -1,9 +1,10 @@
+import { useState } from "react";
 import React from "react";
 import "./NavLink.css";
 function NavLink(props) {
   return (
-    <div>
-      <a href={props.lien}> {props.texte}</a>
+    <div className="navlink">
+      <p onClick={(e) => props.setPage(props.lien)}>{props.texte}</p>
     </div>
   );
 }
