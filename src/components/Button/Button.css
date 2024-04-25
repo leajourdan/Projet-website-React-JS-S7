@@ -6,7 +6,7 @@
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
 }
-body {
+/*body {
   display: flex;
   height: 100vh;
   display: flex;
@@ -14,6 +14,7 @@ body {
   justify-content: center;
   background-color: #f0faff;
 }
+*/
 
 .button {
   position: relative;

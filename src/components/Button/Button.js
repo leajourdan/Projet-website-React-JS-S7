@@ -14,7 +14,7 @@ function Button(props) {
 
     // Définir un délai pour désactiver le bouton après 600 ms (0.6 seconde)
     setTimeout(() => {
-      setPage('form');
+      
       setActive(false);
     }, 600);
   };

@@ -21,10 +21,10 @@ function Form(props) {
             </label>
             <a href="#">Mot de passe oublié ?</a>
           </div>
-
-          <Button type="submit" nom="Se connecter" />
-
-          <div className="register">
+          <div className="buttonForm">
+            <Button type="submit" nom="Se connecter" />
+          </div>
+          <div className="Register">
             <p>
               Vous n'avez pas de compte ?{" "}
               <a href="src\components\Register\Register.js">S'inscrire</a>

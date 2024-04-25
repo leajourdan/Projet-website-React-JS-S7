@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import AttractionCard from "../../components/Attraction/AttractionCard";
 import "./Liste_Attraction.css";
 
-function Liste_Attraction(props){
+function Liste_Attraction(){
     return (
       <div className="container">
         <AttractionCard

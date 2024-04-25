@@ -13,7 +13,7 @@ function Header() {
         <Title />
         <Button
           nom="Mon Compte"
-          className="button"
+          className="buttonHeader"
           lienPage="http://youtube.com"
         />
       </div>
