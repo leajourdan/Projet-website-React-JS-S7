@@ -4,6 +4,7 @@ import Button from "../../components/Button/Button";
 
 function Register({ setPage }) {
   let uri = "https://api.cogform.fr/users";
+  const users = document.getElementById("users");
   const handleClick = () => {
     const sendUser = (pseudo, mail, password) => {
       var data = JSON.stringify({
@@ -24,31 +25,33 @@ function Register({ setPage }) {
       sendUser(e.target[0].value, e.target[1].value, e.target[2].value);
     });
   };
-  const getUsers = () => {
-    var xhr = new XMLHttpRequest();
-    xhr.addEventListener("readystatechange", function () {
-      if (this.readyState === 4) {
-        let userList = JSON.parse(this.responseText);
-        displayUsers(userList);
-      }
-    });
+  const handleClick2 = () => {
+    const getUsers = () => {
+      var xhr = new XMLHttpRequest();
+      xhr.addEventListener("readystatechange", function () {
+        if (this.readyState === 4) {
+          let userList = JSON.parse(this.responseText);
+          displayUsers(userList);
+        }
+      });
 
-    xhr.open("GET", uri);
-    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-    xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.open("GET", uri);
+      xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+      xhr.setRequestHeader("Content-Type", "application/json");
 
-    xhr.send();
-  };
+      xhr.send();
+    };
 
-  const displayUsers = (userList) => {
-    users.innerHTML = "";
+    const displayUsers = (userList) => {
+      users.innerHTML = "";
 
-    userList.forEach((usr) => {
-      let listItem = document.createElement("p");
-      listItem.innerText = `${usr.prenom} ${usr.nom}`;
-
-      users.appendChild(listItem);
-    });
+      userList.forEach((usr) => {
+        let listItem = document.createElement("p");
+        listItem.innerText = `${usr.pseudo}`;
+        users.appendChild(listItem);
+      });
+    };
+    getUsers();
   };
   return (
     <div className="registerdiv">
@@ -72,7 +75,9 @@ function Register({ setPage }) {
               setPage={setPage}
               lien="home"
             />
+            <button onClick={handleClick2}>Users</button>
           </form>
+          <div id="users"></div>
         </div>
       </div>
     </div>
