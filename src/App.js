@@ -3,7 +3,7 @@ import "./App.css";
 import Button from "./components/Button/Button";
 import Slider from "./components/Slider/Slider";
 import Form from "./pages/Form/Form";
-import Register from "./components/Register/Register";
+import Register from "./pages/Register/Register";
 import Header from "./components/Header/Header";
 import NavBar from "./components/NavBar/NavBar";
 import NavLink from "./components/NavLink/NavLink";
