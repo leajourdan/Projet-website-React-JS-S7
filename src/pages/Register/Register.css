@@ -37,7 +37,7 @@
   background-size: cover;
 }
 
-.wrapper {
+.wrapperRegister {
   width: 400px;
   border-radius: 8px;
   padding: 30px;
@@ -92,11 +92,11 @@ h2 {
   transform: translateY(-120%);
 }
 
-.wrapper a {
+.wrapperRegister a {
   color: #efefef;
   text-decoration: none;
 }
 
-.wrapper a:hover {
+.wrapperRegister a:hover {
   text-decoration: underline;
 }

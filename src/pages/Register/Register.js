@@ -56,7 +56,7 @@ function Register({ setPage }) {
   return (
     <div className="registerdiv">
       <div className="register">
-        <div className="wrapper">
+        <div className="wrapperRegister">
           <form action="#" id="myform">
             <h2>S'inscrire</h2>
             <div className="input-field">
