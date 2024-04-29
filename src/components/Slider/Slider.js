@@ -81,10 +81,10 @@ function Slider() {
         </div>
 
         <div className="navigation-manual">
-          <label for="radio1" className="manual-btn"></label>
-          <label for="radio2" className="manual-btn"></label>
-          <label for="radio3" className="manual-btn"></label>
-          <label for="radio4" className="manual-btn"></label>
+          <label htmlForfor="radio1" className="manual-btn"></label>
+          <label htmlForfor="radio2" className="manual-btn"></label>
+          <label htmlForfor="radio3" className="manual-btn"></label>
+          <label htmlForfor="radio4" className="manual-btn"></label>
         </div>
       </div>
     </div>
