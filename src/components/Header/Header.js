@@ -12,7 +12,8 @@ function Header({ setPage }) {
         <Button
           nom="Mon Compte"
           className="buttonHeader"
-          lienPage="http://youtube.com"
+          lien="form"
+          setPage={setPage}
         />
       </div>
       <NavBar setPage={setPage} />

@@ -26,9 +26,8 @@ function Form(props) {
             <Button type="submit" nom="Se connecter" />
 
             <div className="register">
-              <p>
-                Vous n'avez pas de compte ?{" "}
-                <a href="src\components\Register\Register.js">S'inscrire</a>
+              <p onClick={(e) => props.setPage("register")}>
+                Vous n'avez pas de compte?
               </p>
             </div>
           </form>

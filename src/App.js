@@ -23,6 +23,8 @@ function App() {
         {page === "home" && <Home setPage={setPage} />}
         {page === "billets" && <Billets setPage={setPage} />}
         {page === "liste_attractions" && <Liste_Attraction setPage={setPage} />}
+        {page === "form" && <Form setPage={setPage} />}
+        {page === "register" && <Register setPage={setPage} />}
       </div>
     </div>
   );

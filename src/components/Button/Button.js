@@ -9,14 +9,10 @@ function Button(props) {
     // Activer le bouton et définir la classe "button activate"
     setActive(true);
     {
-      () => (href = props.lienPage);
     }
-
+    props.setPage(props.lien);
     // Définir un délai pour désactiver le bouton après 600 ms (0.6 seconde)
-    setTimeout(() => {
-      setPage("form");
-      setActive(false);
-    }, 600);
+    setTimeout(() => {}, 600);
   };
 
   // Déterminer la classe CSS en fonction de l'état "active"

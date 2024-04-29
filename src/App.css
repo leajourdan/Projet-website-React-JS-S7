@@ -13,15 +13,3 @@ body {
   display: block;
   text-align: center;
 }
-NavLink {
-  position: relative;
-  padding: 12px 20px;
-  border-radius: 3px;
-  font-weight: 600;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  background-color: #7d2ae8;
-  transition: all 0.2s ease;
-  font-size: 16px;
-}
