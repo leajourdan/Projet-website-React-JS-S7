@@ -1,21 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
 
-.formdiv {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Open Sans", sans-serif;
-}
+
 .input-field input::placeholder {
   color: #020202;
 }
 /*body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  width: 100%;
-  padding: 0 10px;
+  
 }*/
 
 .form {
@@ -145,8 +135,12 @@ button:hover {
 }
 */
 
-.Register {
+.registerForm {
   text-align: center;
   margin-top: 30px;
   color: #fff;
+}
+
+.sinscrire:hover{
+  text-decoration: underline;
 }
