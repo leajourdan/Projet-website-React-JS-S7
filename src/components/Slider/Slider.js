@@ -12,7 +12,6 @@ function Slider() {
 
     return () => clearInterval(interval); // Cleanup the interval on component unmount
   }, []); // Empty dependency array to run effect only once
-  console.log(count);
 
   return (
     <div className="sliderdiv">
@@ -49,26 +48,26 @@ function Slider() {
 
           <Slide
             className="slide first"
-            lienImage="./Images/Hotel.jpeg"
-            nom="Breakfast"
+            lienImage="./Images/Hotel.jpg"
+            nom="Réserver un hôtel"
             lienPage="https://www.youtube.com"
           />
           <Slide
             className="slide"
-            lienImage="./Images/Billets.jpeg"
+            lienImage="./Images/Billets.jpg"
             nom="Billets"
             lienPage="https://www.youtube.com"
           />
           <Slide
             className="slide"
-            lienImage="./Images/Horaires.jpeg"
-            nom="Horaires"
+            lienImage="./Images/Parcours.jpg"
+            nom="Personalisez votre parcours"
             lienPage="https://www.youtube.com"
           />
           <Slide
             className="slide"
-            lienImage="./Images/Chateau.jpeg"
-            nom="Chateau"
+            lienImage="./Images/Spectacles.jpg"
+            nom="Spectacles"
             lienPage="https://www.youtube.com"
           />
 
@@ -81,10 +80,10 @@ function Slider() {
         </div>
 
         <div className="navigation-manual">
-          <label htmlForfor="radio1" className="manual-btn"></label>
-          <label htmlForfor="radio2" className="manual-btn"></label>
-          <label htmlForfor="radio3" className="manual-btn"></label>
-          <label htmlForfor="radio4" className="manual-btn"></label>
+          <label htmlFor="radio1" className="manual-btn"></label>
+          <label htmlFor="radio2" className="manual-btn"></label>
+          <label htmlFor="radio3" className="manual-btn"></label>
+          <label htmlFor="radio4" className="manual-btn"></label>
         </div>
       </div>
     </div>
