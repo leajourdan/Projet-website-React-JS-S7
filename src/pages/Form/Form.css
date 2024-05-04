@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
 
-
 .input-field input::placeholder {
   color: #020202;
 }
@@ -82,27 +81,6 @@ h2 {
   transform: translateY(-120%);
 }
 
-.forget {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 25px 0 35px 0;
-  color: #fff;
-}
-
-#remember {
-  accent-color: #fff;
-}
-
-.forget label {
-  display: flex;
-  align-items: center;
-}
-
-.forget label p {
-  margin-left: 8px;
-}
-
 .wrapper a {
   color: #efefef;
   text-decoration: none;
@@ -116,7 +94,7 @@ h2 {
   display: flex;
 }
 
-/* button {
+button {
   background: #fff;
   color: #000;
   font-weight: 600;
@@ -133,7 +111,6 @@ button:hover {
   border-color: #fff;
   background: rgba(255, 255, 255, 0.15);
 }
-*/
 
 .registerForm {
   text-align: center;
@@ -141,6 +118,6 @@ button:hover {
   color: #fff;
 }
 
-.sinscrire:hover{
+.sinscrire:hover {
   text-decoration: underline;
 }
