@@ -4,9 +4,9 @@ import NavLink from "../NavLink/NavLink";
 function Title({ setPage }) {
   return (
     <div className="Title">
-      <h1>
-        <NavLink lien="home" texte="Disney World" setPage={setPage} />
-      </h1>
+      <h2>
+        <NavLink lien="home" texte={<img src="/Images/logo1.png" alt="Disneyland Paris"/>  } setPage={setPage} />
+      </h2>
     </div>
   );
 }

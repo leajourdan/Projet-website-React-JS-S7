@@ -14,3 +14,7 @@
 .Texte p{
     color: white;
 }
+.Home .Texte img{
+  width:500px;
+  height: auto;
+}

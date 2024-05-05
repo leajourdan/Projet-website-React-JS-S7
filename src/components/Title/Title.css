@@ -1,4 +1,16 @@
 .Title {
   text-align: center;
-  margin: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
+  background-image: url("/public/Images/logo.png");
+}
+
+img{
+  width:auto;
+  height: 100px;
+}
+img:hover{
+  cursor: pointer;
 }
