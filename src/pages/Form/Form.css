@@ -121,3 +121,7 @@ button:hover {
 .sinscrire:hover {
   text-decoration: underline;
 }
+
+#ErrorMessage {
+   color:red;
+}

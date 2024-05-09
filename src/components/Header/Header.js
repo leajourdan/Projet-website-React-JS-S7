@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import "./Header.css";
 import Title from "../Title/Title";
 import Button from "../Button/Button";
-import NavLink from "../NavLink/NavLink";
 import NavBar from "../NavBar/NavBar";
 
 function Header({ setPage }) {
@@ -10,6 +9,14 @@ function Header({ setPage }) {
 
   useEffect(() => {
     fetchUserInfo();
+
+    // Add event listener when the component mounts
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    // Remove event listener when the component unmounts
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
   }, []);
 
   const fetchUserInfo = () => {
@@ -41,6 +48,11 @@ function Header({ setPage }) {
     xhr.setRequestHeader("Authorization", "Bearer " + userToken);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.send();
+  };
+
+  const handleBeforeUnload = () => {
+    // Déconnexion de l'utilisateur et suppression du token
+    localStorage.removeItem("usertoken");
   };
 
   return (
