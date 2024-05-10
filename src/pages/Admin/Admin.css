@@ -4,6 +4,33 @@
   color: #ffffff;
 }
 
+.navbarAdmin {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+
+.navbarAdmin a:hover {
+  background-color: #fff;
+  color: #fff;
+  border-color: #fff;
+  border-radius: 40px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbarAdmin a {
+  color: #000;
+  border: none;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+  background-color: transparent;
+  text-decoration: none;
+}
 
 .page-admin {
  
@@ -23,124 +50,7 @@
   
   
 }
-.parent{
-backdrop-filter: blur(7px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 8px;
 
-
-}
-.wrapperAdminForm {
-  width: 60%;
-  border-radius: 8px;
-  padding: 30px;
-  text-align: center;
-  
-  background: url("/public/Images/AjouterAttraction3.jpg"), #000;
-  background-position: center;
-  background-size: cover;
-}
-
-
-form {
-  display: flex;
-  
-}
-
-h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
-  color: #ffffff;
-}
-
-.input-fieldAdmin {
-  position: relative;
-  border-bottom: 2px solid #ccc;
-  margin: 15px 0;
-
-}
-
-.input-fieldAdmin label {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  color: #fff;
-  font-size: 16px;
-  pointer-events: none;
-  transition: 0.15s ease;
-}
-
-.input-fieldAdmin input {
-  width: auto;
-  height: auto;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  color: #fff;
-}
-
-.input-fieldAdmin input:focus ~ label,
-.input-fieldAdmin input:valid ~ label {
-  font-size: 0.8rem;
-  top: 10px;
-  transform: translateY(-120%);
-}
-
-.wrapperAdminForm a {
-  color: #efefef;
-  text-decoration: none;
-}
-
-.wrapperAdminForm a:hover {
-  text-decoration: underline;
-}
-
-.buttonForm {
-  display: flex;
-}
-
-button {
-  background: #fff;
-  color: #000;
-  font-weight: 600;
-  border: none;
-  padding: 12px 20px;
-  cursor: pointer;
-  border-radius: 3px;
-  font-size: 16px;
-  border: 2px solid transparent;
-  transition: 0.3s ease;
-  
-}
-.buttonAdmin{
-    width: 80%;
-    margin-bottom: 15px;
-}
-
-button:hover {
-  color: #fff;
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.registerForm {
-  text-align: center;
-  margin-top: 30px;
-  color: #fff;
-}
-
-.sinscrire:hover {
-  text-decoration: underline;
-}
-
-
-.part{
-    display: flex;
-    justify-content: center;
-    margin:0;
-}
 
 .HeaderAdmin{
     border-bottom: solid 1px white;
