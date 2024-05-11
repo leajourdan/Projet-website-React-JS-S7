@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
+
+.input-fieldAdmin input::placeholder {
+  color: #ffffff;
+}
+
+.navbarAdmin {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+
+.navbarAdmin a:hover {
+  background-color: #fff;
+  color: #fff;
+  border-color: #fff;
+  border-radius: 40px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbarAdmin a {
+  color: #000;
+  border: none;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.page-admin {
+ 
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto; /* Centre automatiquement l'élément */
+
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: rgb(237, 134, 223);
+  position: absolute;
+  
+  
+}
+
+
+.HeaderAdmin{
+    border-bottom: solid 1px white;
+}

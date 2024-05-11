@@ -11,7 +11,7 @@ import Title from "./components/Title/Title";
 import Home from "./pages/Home";
 import Billets from "./pages/Billets";
 import Liste_Attraction from "./pages/Liste_Attractions/Liste_Attractions";
-
+import Admin from "./pages/Admin/Admin";
 function App() {
   const [page, setPage] = useState("home");
   
@@ -26,6 +26,7 @@ function App() {
         {page === "liste_attractions" && <Liste_Attraction setPage={setPage} />}
         {page === "form" && <Form setPage={setPage} />}
         {page === "register" && <Register setPage={setPage} />}
+        {page === "admin" && <Admin setPage={setPage} />}
       </div>
     </div>
   );
