@@ -1,7 +1,7 @@
 import React from "react";
-import Button from "../components/Button/Button";
-import Slider from "../components/Slider/Slider";
-import Header from "../components/Header/Header";
+import Button from "../../components/Button/Button";
+import Slider from "../../components/Slider/Slider";
+import Header from "../../components/Header/Header";
 function Billets({ setPage }) {
   return (
     <div className="billlets">
