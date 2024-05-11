@@ -14,6 +14,7 @@ import Liste_Attraction from "./pages/Liste_Attractions/Liste_Attractions";
 
 function App() {
   const [page, setPage] = useState("home");
+  
   return (
     <div className="site">
       <div className="header">

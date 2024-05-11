@@ -7,8 +7,8 @@ import NavBar from "../NavBar/NavBar";
 function Header({ setPage }) {
   const uri = "https://api.cogform.fr/me";
   const but = document.getElementsByClassName("buttonHeader");
+  const userToken = localStorage.getItem("usertoken");
   const fetchUserInfo = () => {
-    const userToken = localStorage.getItem("usertoken");
     // Vérification si le token utilisateur est présent
     if (!userToken) {
       console.error("Token utilisateur introuvable !");
