@@ -1,6 +1,5 @@
 import React from "react";
 import "./Form.css";
-import Button from "../../components/Button/Button";
 
 function Form(props) {
   let uri = "https://api.cogform.fr/login";
@@ -41,10 +40,7 @@ function Form(props) {
     xhr.send(data);
 
     const requete = new XMLHttpRequest();
-    requete.open(
-      "GET",
-      "https://api.cogform.fr/docs#/logs/validate_is_admin__token__get"
-    );
+    requete.open("GET", "https://api.cogform.fr/is_admin/{token}");
     requete.onreadystatechange = function () {
       if (requete.readyState === 4 && requete.status === 200) {
         props.setPage("admin");

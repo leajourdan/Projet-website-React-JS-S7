@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import "./AjouterAttraction.css";
 
-function AjouterAttraction(props){
-let uri =
-  "https://api.cogform.fr/docs#/attractions/create_attraction_attraction_post";
-const Attraction = document.getElementById("attracion");
-const handleClick = () => {
+function AjouterAttraction(props) {
+  const [id, setId] = useState(0); // Define id state variable
+
+  const uri =
+    "https://api.cogform.fr/docs#/attractions/create_attraction_attraction_post";
+
   const sendAttraction = (
     nom,
     description,
@@ -13,83 +14,113 @@ const handleClick = () => {
     age_minimum,
     image,
     commentaires,
-    id,
     attente
   ) => {
-    var data = JSON.stringify({
-      nom: "string",
-      description: "string",
-      type: 0,
-      status: true,
-      duree: 0,
-      age_minimum: 0,
-      date_creation: "2024-05-09",
-      image: "string",
-      accessibilite: 0,
+    const data = JSON.stringify({
+      nom,
+      description,
+      duree: parseInt(duree, 10),
+      age_minimum: parseInt(age_minimum, 10),
+      image,
       commentaires: [],
-      id: 0,
-      attente: 0,
+      id: id + 1, // Increment id
+      attente: parseInt(attente, 10),
     });
 
-    var xhr = new XMLHttpRequest();
+    const xhr = new XMLHttpRequest();
     xhr.open("POST", uri);
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        console.log("Attraction added successfully");
+        setId(id + 1); // Update id state
+      } else {
+        console.error("Failed to add attraction. Status: ", xhr.status);
+      }
+    };
     xhr.send(data);
   };
-  const form = document.getElementById("myattraction");
-  form.addEventListener("submit", (e) => {
+
+  const handleSubmit = (e) => {
     e.preventDefault();
+    const formData = new FormData(e.target);
     sendAttraction(
-      e.target[0].value,
-      e.target[1].value,
-      e.target[2].value,
-      e.target[3].value,
-      e.target[4].value,
-      e.target[5].value,
-      id++,
-      e.target[6].value
+      formData.get("nom"),
+      formData.get("description"),
+      formData.get("duree"),
+      formData.get("age_minimum"),
+      formData.get("image"),
+      formData.get("commentaires"),
+      formData.get("attente")
     );
-  });
-}
-return (
-  <div className="wrapperAdminForm">
-    <form action="#" className="myattraction" /*onSubmit={handleSubmit}*/>
-      <div className="parent">
-        <h2 id="AjouterAttraction">Ajouter une attraction</h2>
+  };
 
-        <div className="part">
-          <div className="input-fieldAdmin">
-            <input type="text" placeholder="Nom de l'attraction" required />
+  return (
+    <div className="wrapperAdminForm">
+      <form onSubmit={handleSubmit} className="myattraction">
+        <div className="parent">
+          <h2 id="AjouterAttraction">Ajouter une attraction</h2>
+          <div className="part">
+            <div className="input-fieldAdmin">
+              <input
+                type="text"
+                name="nom"
+                placeholder="Nom de l'attraction"
+                required
+              />
+            </div>
+            <div className="input-fieldAdmin">
+              <input
+                type="text"
+                name="description"
+                placeholder="Description"
+                required
+              />
+            </div>
+            <div className="input-fieldAdmin">
+              <input
+                type="number"
+                name="duree"
+                placeholder="Durée en minutes"
+                required
+              />
+            </div>
           </div>
-          <div className="input-fieldAdmin">
-            <input type="text" placeholder="Description" required />
+          <div className="part">
+            <div className="input-fieldAdmin">
+              <input
+                type="number"
+                name="age_minimum"
+                placeholder="Age minimum"
+              />
+            </div>
+            <div className="input-fieldAdmin">
+              <input type="url" name="image" placeholder="Lien de l'image" />
+            </div>
+            <div className="input-fieldAdmin">
+              <input
+                type="text"
+                name="commentaires"
+                placeholder="Ajouter un commentaire"
+              />
+            </div>
+            <div className="input-fieldAdmin">
+              <input
+                type="number"
+                name="attente"
+                placeholder="Temps d'attente"
+                required
+              />
+            </div>
           </div>
-          <div className="input-fieldAdmin">
-            <input type="number" placeholder="Durée en minutes" required />
-          </div>
+          <button type="submit" className="buttonAdmin">
+            Enregistrer
+          </button>
         </div>
-        <div className="part">
-          <div className="input-fieldAdmin">
-            <input type="number" placeholder="Age minimum" />
-          </div>
-          <div className="input-fieldAdmin">
-            <input type="url" placeholder="Lien de l'image" />
-          </div>
-          <div className="input-fieldAdmin">
-            <input type="text" placeholder="Ajouter un commentaire" />
-          </div>
-          <div className="input-fieldAdmin">
-            <input type="number" placeholder="Temps d'attente" required />
-          </div>
-        </div>
-
-        <button type="submit" className="buttonAdmin">
-          Enregistrer
-        </button>
-      </div>
-    </form>
-  </div>
-);
+      </form>
+    </div>
+  );
 }
+
 export default AjouterAttraction;

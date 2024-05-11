@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "./Admin.css";
-import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction/AjouterAttraction/AjouterAttraction";
-
+import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 function Admin(props) {
 
   return (

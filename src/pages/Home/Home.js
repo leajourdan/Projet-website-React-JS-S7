@@ -1,7 +1,5 @@
 import "./Home.css";
-import Button from "../../components/Button/Button";
 import Slider from "../../components/Slider/Slider";
-import Header from "../../components/Header/Header";
 function Home({ setpage }) {
   return (
     <div className="Home">
