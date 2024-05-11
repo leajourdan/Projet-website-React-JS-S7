@@ -14,6 +14,7 @@ import Liste_Attraction from "./pages/Liste_Attractions/Liste_Attractions";
 import Admin from "./pages/Admin/Admin";
 function App() {
   const [page, setPage] = useState("home");
+  
   return (
     <div className="site">
       <div className="header">
