@@ -39,6 +39,7 @@ function Header({ setPage }) {
             "Erreur lors de la récupération des informations de l'utilisateur :",
             this.statusText
           );
+          setButtonText("Mon Compte");
         }
       }
     };
