@@ -39,11 +39,19 @@ function Form(props) {
 
     xhr.send(data);
 
+    var token = localStorage.getItem("usertoken");
     const requete = new XMLHttpRequest();
-    requete.open("GET", "https://api.cogform.fr/is_admin/{token}");
+    requete.open("GET", "https://api.cogform.fr/is_admin/" + token);
+    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     requete.onreadystatechange = function () {
-      if (requete.readyState === 4 && requete.status === 200) {
-        props.setPage("admin");
+      if (requete.readyState === 4) {
+        if (requete.status === 200) {
+          // L'utilisateur est admin, donc on le redirige vers la page "admin"
+          props.setPage("admin");
+        } else {
+          console.error("Statut de réponse:", requete.status);
+          console.error("Réponse:", requete.responseText);
+        }
       }
     };
     requete.send();

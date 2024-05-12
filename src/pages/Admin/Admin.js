@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 function Admin(props) {
+  xhr = new XMLHttpRequest();
 
   return (
     <div className="page-admin">
@@ -10,7 +11,8 @@ function Admin(props) {
         <div className="navbarAdmin">
           <a href="#ListeAttractionsAdmin"> Liste des attractions</a>
           <a href="#AjouterAttraction"> Ajouter une attracion</a>
-          <a href="#ListeUsers"> Liste des utilisateurs</a>
+          <p> Liste des utilisateurs</p>
+          <ul className="listeUsers"></ul>
           <a href="#InfosParc"> Informations sur le parc</a>
         </div>
       </div>
@@ -22,9 +24,8 @@ function Admin(props) {
           et en fin de form mettre un bouton supprimer ou modifier{" "}
         </p>
       </div>
-      <AjouterAttraction/>
+      <AjouterAttraction />
 
-      
       <div id="ListeUsers">
         <h2>Liste des utilisateurs</h2>
         <p>ptdr bon courage</p>
