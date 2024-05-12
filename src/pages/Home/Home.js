@@ -1,5 +1,6 @@
 import "./Home.css";
 import Slider from "../../components/Slider/Slider";
+import InfosParc from "../../components/InfosParcAdmin/InfosParc";
 function Home({ setpage }) {
   return (
     <div className="Home">
@@ -21,6 +22,7 @@ function Home({ setpage }) {
         </p>
         <h2> Plan du parc</h2>
         <img src="./Images/Parc.webp" alt="Plan du parc" />
+        <InfosParc/>
       </div>
     </div>
   );
