@@ -1,39 +1,61 @@
 import React, { useState } from "react";
 import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
+
 function Admin(props) {
-  xhr = new XMLHttpRequest();
+  const [users, setUsers] = useState([]);
+
+  const displayUsers = () => {
+    var xhr = new XMLHttpRequest();
+    let uri = "https://api.cogform.fr/users";
+    var userToken = localStorage.getItem("usertoken");
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          let userList = JSON.parse(xhr.responseText);
+          setUsers(userList);
+        } else {
+          console.error("Error fetching users:", xhr.status);
+        }
+      }
+    };
+
+    xhr.open("GET", uri);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.send();
+  };
 
   return (
     <div className="page-admin">
       <div className="HeaderAdmin">
-        <h1> Page Administrateur</h1>
+        <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
-          <a href="#ListeAttractionsAdmin"> Liste des attractions</a>
-          <a href="#AjouterAttraction"> Ajouter une attracion</a>
-          <p> Liste des utilisateurs</p>
-          <ul className="listeUsers"></ul>
-          <a href="#InfosParc"> Informations sur le parc</a>
+          <a href="#ListeAttractionsAdmin">Liste des attractions</a>
+          <a href="#AjouterAttraction">Ajouter une attraction</a>
+          <a href="#InfosParc">Informations sur le parc</a>
         </div>
       </div>
-      <div className="ListeAttractionsAdmin">
-        <h2>Liste des attractions</h2>
-        <p>
-          {" "}
-          afficher la liste comme en mode users et rajouter un bouton "modifier"
-          et en fin de form mettre un bouton supprimer ou modifier{" "}
-        </p>
-      </div>
-      <AjouterAttraction />
+      <div className="adm">
+        <div className="ListeAttractionsAdmin"></div>
+        <AjouterAttraction />
 
-      <div id="ListeUsers">
-        <h2>Liste des utilisateurs</h2>
-        <p>ptdr bon courage</p>
+        <div id="ListeUsers">
+          <button onClick={displayUsers}>Liste des utilisateurs</button>
+          <ul>
+            {users.map((user, index) => (
+              <li key={index}>{user.pseudo}</li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div id="InfosParc">
-        <h2> Informations sur le parc</h2>
+        <h2>Informations sur le parc</h2>
       </div>
     </div>
   );
 }
+
 export default Admin;

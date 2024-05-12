@@ -40,6 +40,7 @@ function Form(props) {
     xhr.send(data);
 
     var token = localStorage.getItem("usertoken");
+    console.log(token);
     const requete = new XMLHttpRequest();
     requete.open("GET", "https://api.cogform.fr/is_admin/" + token);
     requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");

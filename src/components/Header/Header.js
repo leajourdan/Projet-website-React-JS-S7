@@ -8,7 +8,7 @@ function Header({ setPage }) {
   const [buttonText, setButtonText] = useState("Mon Compte");
 
   useEffect(() => {
-    fetchUserInfo();
+    UserInfo();
 
     // Add event listener when the component mounts
     window.addEventListener("beforeunload", handleBeforeUnload);
@@ -19,8 +19,8 @@ function Header({ setPage }) {
     };
   }, []);
 
-  const fetchUserInfo = () => {
-    const userToken = localStorage.getItem("usertoken");
+  const UserInfo = () => {
+    var userToken = localStorage.getItem("usertoken");
     if (!userToken) {
       console.error("Token utilisateur introuvable !");
       return;

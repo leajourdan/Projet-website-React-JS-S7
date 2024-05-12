@@ -1,27 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
 
-.parent{
-backdrop-filter: blur(7px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 8px;
-
-
+.parent {
+  backdrop-filter: blur(7px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
 }
 .wrapperAdminForm {
   width: 60%;
   border-radius: 8px;
   padding: 30px;
   text-align: center;
-  
+
   background: url("/public/Images/AjouterAttraction3.jpg"), #000;
   background-position: center;
   background-size: cover;
-}
-
-
-form {
-  display: flex;
-  
 }
 
 h2 {
@@ -34,7 +26,6 @@ h2 {
   position: relative;
   border-bottom: 2px solid #ccc;
   margin: 15px 0;
-
 }
 
 .input-fieldAdmin label {
@@ -42,7 +33,7 @@ h2 {
   top: 50%;
   left: 0;
   transform: translateY(-50%);
-  color:rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 16px;
   pointer-events: none;
   transition: 0.15s ease;
@@ -74,10 +65,6 @@ h2 {
   text-decoration: underline;
 }
 
-.buttonForm {
-  display: flex;
-}
-
 button {
   background: #fff;
   color: #000;
@@ -89,11 +76,10 @@ button {
   font-size: 16px;
   border: 2px solid transparent;
   transition: 0.3s ease;
-  
 }
-.buttonAdmin{
-    width: 80%;
-    margin-bottom: 15px;
+.buttonAdmin {
+  width: 80%;
+  margin-bottom: 15px;
 }
 
 button:hover {
@@ -112,9 +98,8 @@ button:hover {
   text-decoration: underline;
 }
 
-
-.part{
-    display: flex;
-    justify-content: center;
-    margin:0;
+.part {
+  display: flex;
+  justify-content: center;
+  margin: 0;
 }
