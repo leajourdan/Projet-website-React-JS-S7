@@ -5,6 +5,8 @@ function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
   
   let [plus, setPlus]=useState("plus");
+   const [details, setDetails] = useState([]);
+   let idAtt = props.idAttractions;
 
   const handleClick = () => {
    
@@ -12,6 +14,23 @@ function AttractionCard(props) {
     console.log( visible);
    
   };
+   const displayAttractionDetails = (userToken) => {
+     let requete = new XMLHttpRequest();
+     requete.onreadystatechange = function () {
+       if (requete.readyState === 4) {
+         if (requete.status === 200) {
+           let attractionDetails = JSON.parse(requete.responseText);
+           setDetails(attractionDetails);
+         } else {
+           console.error("Error fetching details:", requete.status);
+         }
+       }
+     };
+     requete.open("GET", "https://api.cogform.fr/attraction/" + idAtt);
+     requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+     requete.setRequestHeader("Content-Type", "application/json");
+     requete.send();
+   };
  
 
   return (
@@ -25,7 +44,7 @@ function AttractionCard(props) {
           </span>
           <h2 className="card_title">{props.nom}</h2>
           <a onClick={handleClick} className="card_button">
-            Voir {visible?"moins":"plus"}
+            Voir {visible ? "moins" : "plus"}
           </a>
         </div>
       </article>
@@ -33,9 +52,12 @@ function AttractionCard(props) {
         <div className="Detail">
           <div className="content">
             <h3>Hello there!</h3>
+            <p>{attractionDetails}</p>
           </div>
         </div>
-      ):""}
+      ) : (
+        ""
+      )}
     </div>
   );
 }

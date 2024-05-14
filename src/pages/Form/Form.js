@@ -2,60 +2,75 @@ import React from "react";
 import "./Form.css";
 
 function Form(props) {
-  let uri = "https://api.cogform.fr/login";
+  const uri = "https://api.cogform.fr/login";
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    let errorMessage = document.getElementById("ErrorMessage");
-    errorMessage.innerText = "";
     const pseudo = e.target[0].value;
     const password = e.target[1].value;
-    checkToken(pseudo, password);
+    login(pseudo, password);
   };
 
-  const checkToken = (pseudo, password) => {
-    var data = JSON.stringify({
+  const login = (pseudo, password) => {
+    const data = JSON.stringify({
       pseudo: pseudo,
       password: password,
     });
 
-    var xhr = new XMLHttpRequest();
+    const xhr = new XMLHttpRequest();
     xhr.addEventListener("readystatechange", function (e) {
       if (this.readyState === 4) {
-        let response = JSON.parse(this.responseText);
-        if (response.result) {
-          localStorage.setItem("usertoken", response.token);
-          props.setPage("home");
-        } else {
-          document.getElementById("ErrorMessage").innerText =
-            "Les identifiants renseignés sont erronés !";
-        }
+        handleLoginResponse(JSON.parse(this.responseText));
       }
     });
 
     xhr.open("POST", uri);
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     xhr.setRequestHeader("Content-Type", "application/json");
-
     xhr.send(data);
+  };
 
-    var token = localStorage.getItem("usertoken");
-    console.log(token);
-    const requete = new XMLHttpRequest();
-    requete.open("GET", "https://api.cogform.fr/is_admin/" + token);
-    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-    requete.onreadystatechange = function () {
-      if (requete.readyState === 4) {
-        if (requete.status === 200) {
-          // L'utilisateur est admin, donc on le redirige vers la page "admin"
-          props.setPage("admin");
-        } else {
-          console.error("Statut de réponse:", requete.status);
-          console.error("Réponse:", requete.responseText);
-        }
+  const handleLoginResponse = (response) => {
+    if (response.result) {
+      const token = response.token;
+      localStorage.setItem("usertoken", token);
+      fetchUserInfo(token);
+      // Redirect or update UI to indicate successful login
+    } else {
+      document.getElementById("ErrorMessage").innerText =
+        "Les identifiants renseignés sont erronés !";
+      // Display error message to the user
+    }
+  };
+
+  const fetchUserInfo = (token) => {
+    const request = new XMLHttpRequest();
+    request.onreadystatechange = function () {
+      if (request.readyState === 4) {
+        handleUserInfoResponse(request);
       }
     };
-    requete.send();
+    request.open("GET", "https://api.cogform.fr/me");
+    request.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    request.setRequestHeader("Authorization", "Bearer " + token);
+    request.setRequestHeader("Content-Type", "application/json");
+    request.send();
+  };
+
+  const handleUserInfoResponse = (request) => {
+    if (request.status === 200) {
+      const userInfo = JSON.parse(request.responseText);
+      if (userInfo.admin == true) {
+        props.setPage("admin");
+      } else {
+        props.setPage("home");
+      }
+      // Handle user info, e.g., redirect to appropriate page based on admin status
+    } else {
+      console.error("Statut de réponse:", request.status);
+      console.error("Réponse:", request.responseText);
+      // Handle error response from the server
+    }
   };
 
   return (
