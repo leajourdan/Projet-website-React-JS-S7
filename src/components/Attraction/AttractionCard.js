@@ -4,9 +4,7 @@ import "./AttractionCard.css";
 function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
   
-  let [plus, setPlus]=useState("plus");
-   const [details, setDetails] = useState([]);
-   let idAtt = props.idAttractions;
+
 
   const handleClick = () => {
    
@@ -14,24 +12,7 @@ function AttractionCard(props) {
     console.log( visible);
    
   };
-   const displayAttractionDetails = (userToken) => {
-     let requete = new XMLHttpRequest();
-     requete.onreadystatechange = function () {
-       if (requete.readyState === 4) {
-         if (requete.status === 200) {
-           let attractionDetails = JSON.parse(requete.responseText);
-           setDetails(attractionDetails);
-         } else {
-           console.error("Error fetching details:", requete.status);
-         }
-       }
-     };
-     requete.open("GET", "https://api.cogform.fr/attraction/" + idAtt);
-     requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-     requete.setRequestHeader("Content-Type", "application/json");
-     requete.send();
-   };
- 
+  
 
   return (
     <div className="container">
