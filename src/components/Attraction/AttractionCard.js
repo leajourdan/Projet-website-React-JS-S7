@@ -3,25 +3,47 @@ import "./AttractionCard.css";
 
 function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
-  
-
-
+  const [comment, setComment] = useState(""); // State pour stocker le commentaire
+  const[note, setNote]=useState(0);
   const handleClick = () => {
-   
-   setVisible(!visible); // Toggle visibility based on count value
-    console.log( visible);
-   
+    setVisible(!visible); // Toggle visibility based on count value
+    console.log(visible);
   };
-  
+
+  const postComment = (e) => {
+    e.preventDefault(); // Empêcher le formulaire de soumettre de manière traditionnelle
+
+    // Construction des données du commentaire
+    const commentData = JSON.stringify({
+      commentaire: comment,
+      note: note,
+    });
+    // Envoi de la requête POST en XHR
+    const xhr = new XMLHttpRequest();
+    xhr.addEventListener("readystatechange", function (e) {
+      if (this.readyState === 4) {
+        // Handle response
+        console.log("Comment posted:", this.responseText);
+        // Vous pouvez ajouter une logique pour actualiser les commentaires après leur publication
+      }
+    });
+    xhr.open(
+      "POST",
+      "https://api.cogform.fr/attraction/" + props.id + "commentaire"
+    );
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.send(commentData);
+  };
 
   return (
     <div className="container">
       <article className="card_article">
-        <img src={props.lienImage} alt={props.nom} className="card_img" />
+        <img src={props.image} alt={props.nom} className="card_img" />
 
         <div className="card_data">
           <span className="card_description">
-            Temps d'attente: {props.tempsReel}
+            Temps d'attente: {props.attente}
           </span>
           <h2 className="card_title">{props.nom}</h2>
           <a onClick={handleClick} className="card_button">
@@ -32,8 +54,45 @@ function AttractionCard(props) {
       {visible ? (
         <div className="Detail">
           <div className="content">
-            <h3>Hello there!</h3>
-            <p>{attractionDetails}</p>
+            <h3>{props.nom}</h3>
+            <div className="warning">
+              <div>
+                <img src="./Images/clock.png" alt="icône de chronomètre" />
+                <p>Durée: {props.duree} minutes</p>
+              </div>
+              <div>
+                <img src="./Images/alert.png" alt="panneau d'alerte" />
+                <p>Age minimum: {props.age_minimum} ans </p>
+              </div>
+            </div>
+            <div className="description">
+              <h4>Description:</h4>
+              <p>{props.description} </p>
+              <p className="creation">Date de création: {props.creation}</p>
+            </div>
+            <h4>Commentaires</h4>
+
+            <div className="commentaire">
+              <p>{props.commentaires}</p>
+              <form className="ajoutCommentaire" onSubmit={postComment}>
+                <input
+                  className="input-field"
+                  type="text"
+                  placeholder="Ajouter un commentaire"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                />
+                <input className="input-field"
+                type="number"
+                label="Note"
+                value={note}
+                min="0"
+                max="5"
+                onChange={(e) => setNote(e.target.value)}
+                />
+                <button type="submit">Publier</button>
+              </form>
+            </div>
           </div>
         </div>
       ) : (

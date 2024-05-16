@@ -20,7 +20,7 @@
 
 
 .Detail {
-  width: calc(100% - 20px); /* Largeur du conteneur moins un peu de marge */
+  width: calc(100% - 10px); /* Largeur du conteneur moins un peu de marge */
   height: 100%;
   display: flex;
   justify-content: center;
@@ -29,9 +29,11 @@
   box-sizing: border-box;
   background-color: white;
   border-radius: 40px;
+  padding: 0;
 }
 .Detail .content {
   background-color: white;
+  width: 90%;
 }
 .Detail .content h3 {
   margin: 0 0 10px 0;
@@ -40,6 +42,81 @@
   text-align: center;
   color: #414141;
 }
+.Detail .content .warning{
+  display: flex;
+  justify-content: space-between;
+  
+}
+.warning > div {
+  display: flex; 
+  align-items: center; 
+}
+.warning img {
+  height: 50px;
+  margin-right: 10px;
+}
+.Detail .content  p{
+    font-size: 15px;
+
+}
+.creation {
+    font-size: 15px;
+    color:#414141;
+
+}
+.description p {
+  display: flex;
+  justify-content: space-around;
+  align-items: last baseline;
+}
+.commentaire {
+  display:flex;
+  justify-content: space-between;
+}
+.input-field {
+  position: relative;
+  border-bottom: 2px solid #ccc;
+  margin: 15px 0;
+}
+
+.ajoutCommentaire{
+  border-left: solid 1px  rgba(65, 64, 64, 0.8);
+  padding-left: 20px;
+}
+
+.input-field label {
+  
+  /*transform: translateY(-50%);*/
+  color: #090909;
+  font-size: 16px;
+  /*pointer-events: none;
+  transition: 0.15s ease;*/
+}
+
+.input-field {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #060606;
+}
+.content button{
+  background: rgba(65, 64, 64, 0.8);
+}
+.content button:hover {
+  color: #040404;
+  border-color: #2e2c2c;
+  background: rgba(221, 101, 191, 0.15);
+}
+
+/*.input-field input:focus ~ label,
+.input-field input:valid ~ label {
+  font-size: 0.8rem;
+  top: 10px;
+  transform: translateY(-120%);
+}*/
 
 .card_data {
   width: 280px;
