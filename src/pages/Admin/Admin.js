@@ -12,7 +12,7 @@ function Admin(props, {setPage}) {
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
-  }, []);
+  }, [attractions]);
 
   const displayUsers = (userToken) => {
     var xhr = new XMLHttpRequest();
@@ -111,23 +111,7 @@ function Admin(props, {setPage}) {
     requete.send();
   };
 
-  const displayAttractionDetails = (userToken) => {
-    let requete = new XMLHttpRequest();
-    requete.onreadystatechange = function () {
-      if (requete.readyState === 4) {
-        if (requete.status === 200) {
-          let attractionDetails = JSON.parse(requete.responseText);
-          setDetails(attractionDetails);
-        } else {
-          console.error("Error fetching details:", requete.status);
-        }
-      }
-    };
-    requete.open("GET", "https://api.cogform.fr/attraction/" + idAtt);
-    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-    requete.setRequestHeader("Content-Type", "application/json");
-    requete.send();
-  };
+  
   useEffect(() => {
     displayAttractions();
   }, []);
@@ -137,50 +121,53 @@ function Admin(props, {setPage}) {
       <div className="HeaderAdmin">
         <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
-          <a href="#AjouterAttraction">Ajouter une attraction</a>
-          <a href="#ListeAttractionsAdmin">Liste des attractions</a>
+          <a href="#AjouterAttraction"> Gestion des attractions</a>
           <a href="#ListeUsers"> Gestion des utilisateurs</a>
           <a href="#InfosParc">Informations sur le parc</a>
         </div>
       </div>
       <div className="adm">
-        <div className="ListeAttractionsAdmin"></div>
-        <AjouterAttraction />
-        <h2 id="ListeAttractionsAdmin">Liste des attractions</h2>
+        <div className="AjouterAttraction">
+          <AjouterAttraction />
+        </div>
+        <div className="ListeAttractionAdmin">
+          
+            <h2>Liste des attractions</h2>
+            <ul>
+              {attractions.map((attraction, index) => (
+                <NavLink
+                  className="Attraction"
+                  lien="ModifierAttraction"
+                  texte={
+                    <button key={index} idAttractions={attraction.id}>
+                      {attraction.nom}
+                    </button>
+                  }
+                  setPage={setPage}
+                />
+              ))}
+            </ul>
+        </div>
+      </div>
+
+      <div id="ListeUsers">
+        <h2>Gestion des utilisateurs</h2>
+
+        <button onClick={displayUsers}>Liste des utilisateurs</button>
         <ul>
-          {attractions.map((attraction, index) => (
-            <NavLink
-              className="Attraction"
-              lien="ModifierAttraction"
-              texte={
-                <button key={index} idAttractions={attraction.id}>
-                  {attraction.nom}
-                </button>
-              }
-              setPage={setPage}
-            />
+          {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
+          {Object.keys(users).map((userId) => (
+            <li key={userId}>
+              <span>{users[userId].pseudo}</span>
+              <button onClick={() => handleDeleteUser(userId)}>
+                Supprimer
+              </button>
+              <button onClick={() => handlePromoteToAdmin(userId)}>
+                Promouvoir en admin
+              </button>
+            </li>
           ))}
         </ul>
-
-        <div id="ListeUsers">
-          <h2>Gestion des utilisateurs</h2>
-
-          <button onClick={displayUsers}>Liste des utilisateurs</button>
-          <ul>
-            {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
-            {Object.keys(users).map((userId) => (
-              <li key={userId}>
-                <span>{users[userId].pseudo}</span>
-                <button onClick={() => handleDeleteUser(userId)}>
-                  Supprimer
-                </button>
-                <button onClick={() => handlePromoteToAdmin(userId)}>
-                  Promouvoir en admin
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
       <div id="InfosParc">
         <h2>Informations sur le parc</h2>

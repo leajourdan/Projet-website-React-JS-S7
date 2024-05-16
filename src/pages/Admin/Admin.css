@@ -32,8 +32,8 @@
 }
 
 .page-admin {
-  align-items: center;
-  justify-content: center;
+  /*align-items: center;
+  justify-content: center;*/
   top: 0;
   left: 0;
   right: 0;
@@ -51,11 +51,33 @@
 }
 
 .adm {
-  padding: 3%;
   justify-content: space-between;
+  margin-top: 2%;
+  display: flex;
+  background: url("/public/Images/AjouterAttraction3.jpg"), #000;
+  background-position: center;
+  background-size: cover;
 }
 
-.ListeAttractionsAdmin .Atraction{
+.ListeAttractionAdmin {
+  width: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  margin-left: 10%;
+  margin-right: 5%;
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.AjouterAttraction {
+  width: 50%;
+}
+.ListeAttractionAdmin .Attraction {
   display: flex;
+}
+
+.Attraction button{
+  margin-bottom: 5%;
 
 }
