@@ -51,7 +51,11 @@
 }
 
 .adm {
-  display: flex;
   padding: 3%;
   justify-content: space-between;
+}
+
+.ListeAttractionsAdmin .Atraction{
+  display: flex;
+
 }

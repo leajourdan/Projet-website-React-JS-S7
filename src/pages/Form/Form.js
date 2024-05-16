@@ -64,6 +64,7 @@ function Form(props) {
         props.setPage("admin");
       } else {
         props.setPage("home");
+        console.log("Utilisateur connecté en tant que: "+userInfo.pseudo)
       }
       // Handle user info, e.g., redirect to appropriate page based on admin status
     } else {

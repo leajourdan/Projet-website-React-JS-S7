@@ -1,12 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
 
-
 .container {
   display: flex;
   place-items: center;
   margin-inline: 1.5rem;
   padding-block: 5rem;
-  font-family: "Poppins", sans-serif;;
+  font-family: "Poppins", sans-serif;
 }
 
 .card__article {
@@ -16,8 +15,8 @@
 .card_img {
   width: 328px;
   border-radius: 1.5rem;
+  height: auto;
 }
-
 
 .Detail {
   width: calc(100% - 10px); /* Largeur du conteneur moins un peu de marge */
@@ -42,27 +41,24 @@
   text-align: center;
   color: #414141;
 }
-.Detail .content .warning{
+.Detail .content .warning {
   display: flex;
   justify-content: space-between;
-  
 }
 .warning > div {
-  display: flex; 
-  align-items: center; 
+  display: flex;
+  align-items: center;
 }
 .warning img {
   height: 50px;
   margin-right: 10px;
 }
-.Detail .content  p{
-    font-size: 15px;
-
+.Detail .content p {
+  font-size: 15px;
 }
 .creation {
-    font-size: 15px;
-    color:#414141;
-
+  font-size: 15px;
+  color: #414141;
 }
 .description p {
   display: flex;
@@ -70,7 +66,7 @@
   align-items: last baseline;
 }
 .commentaire {
-  display:flex;
+  display: flex;
   justify-content: space-between;
 }
 .input-field {
@@ -79,20 +75,21 @@
   margin: 15px 0;
 }
 
-.ajoutCommentaire{
-  border-left: solid 1px  rgba(65, 64, 64, 0.8);
+.ajoutCommentaire {
+  border-left: solid 1px rgba(65, 64, 64, 0.8);
   padding-left: 20px;
 }
-
 .input-field label {
-  
-  /*transform: translateY(-50%);*/
   color: #090909;
   font-size: 16px;
-  /*pointer-events: none;
-  transition: 0.15s ease;*/
 }
 
+.commentaire ul {
+  list-style-type: circle;
+  max-height: 170px; /* hauteur maximale à partir de laquelle le défilement est activé */
+  overflow-y: auto;
+  width: 300px;
+}
 .input-field {
   width: 100%;
   height: 40px;
@@ -102,7 +99,7 @@
   font-size: 16px;
   color: #060606;
 }
-.content button{
+.content button {
   background: rgba(65, 64, 64, 0.8);
 }
 .content button:hover {
@@ -135,7 +132,7 @@
 .card_title {
   font-size: 1.25rem;
   font-weight: 500;
-  color:hsl(0, 0%, 15%);
+  color: hsl(0, 0%, 15%);
   margin-bottom: 0.75rem;
 }
 
@@ -154,7 +151,6 @@
   opacity: 1;
   transition: opacity 0.3s;
 }
-
 
 /*==========*/
 @keyframes show-data {

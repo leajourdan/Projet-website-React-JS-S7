@@ -7,9 +7,10 @@ import Home from "./pages/Home/Home";
 import Billets from "./pages/Billets/Billets";
 import Liste_Attraction from "./pages/Liste_Attractions/Liste_Attractions";
 import Admin from "./pages/Admin/Admin";
+import ModifierAttraction from "./pages/ModifierAttraction/ModifierAttraction";
 function App() {
   const [page, setPage] = useState("home");
-  
+
   return (
     <div className="site">
       <div className="header">
@@ -22,6 +23,9 @@ function App() {
         {page === "form" && <Form setPage={setPage} />}
         {page === "register" && <Register setPage={setPage} />}
         {page === "admin" && <Admin setPage={setPage} />}
+        {page === "ModifierAttraction" && (
+          <ModifierAttraction setPage={setPage} />
+        )}
       </div>
     </div>
   );

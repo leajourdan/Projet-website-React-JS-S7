@@ -27,15 +27,15 @@ function Liste_Attraction({ setPage }) {
   };
 
   useEffect(() => {
-    displayAttractions(); 
+    displayAttractions();
   }, []);
 
   useEffect(() => {
     attractions.forEach((element) => {
       let idAttractions = element.id;
-      setIdAtt(idAttractions); 
+      setIdAtt(idAttractions);
     });
-  }, [attractions]); 
+  }, [attractions]);
 
   console.log(idAtt);
 
@@ -43,6 +43,8 @@ function Liste_Attraction({ setPage }) {
     <div className="containerAttraction">
       <ul>
         {attractions.map((attraction, index) => {
+          console.log(attraction.commentaires);
+
           return (
             <AttractionCard
               key={index}
@@ -53,10 +55,15 @@ function Liste_Attraction({ setPage }) {
               duree={attraction.duree}
               age_minimum={attraction.age_minimum}
               creation={attraction.date_creation}
-              commentaires={attraction.commentaires}
+              commentaires={attraction.commentaires.map((e, index) => (
+                <li key={index}>
+                  <div> {e.commentaire}</div> <div>- Note: {e.note}/5</div>
+                </li>
+              ))}
               id={attraction.id}
+              updateAttractions={displayAttractions}
             />
-          );
+          ); // &emsp; pour mettre un espace dans le paragraphe
         })}
       </ul>
     </div>

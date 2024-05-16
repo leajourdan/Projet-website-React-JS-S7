@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
+import NavLink from "../../components/NavLink/NavLink";
 
-function Admin(props) {
+function Admin(props, {setPage}) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
   const [details, setDetails] = useState([]);
@@ -127,34 +128,43 @@ function Admin(props) {
     requete.setRequestHeader("Content-Type", "application/json");
     requete.send();
   };
+  useEffect(() => {
+    displayAttractions();
+  }, []);
 
   return (
     <div className="page-admin">
       <div className="HeaderAdmin">
         <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
-          <a href="#ListeAttractionsAdmin">Liste des attractions</a>
           <a href="#AjouterAttraction">Ajouter une attraction</a>
+          <a href="#ListeAttractionsAdmin">Liste des attractions</a>
+          <a href="#ListeUsers"> Gestion des utilisateurs</a>
           <a href="#InfosParc">Informations sur le parc</a>
         </div>
       </div>
       <div className="adm">
         <div className="ListeAttractionsAdmin"></div>
         <AjouterAttraction />
-        <button onClick={displayAttractions}>Liste des attractions</button>
+        <h2 id="ListeAttractionsAdmin">Liste des attractions</h2>
         <ul>
           {attractions.map((attraction, index) => (
-            <button
-              onClick={displayAttractionDetails}
-              key={index}
-              idAttractions={attraction.id}
-            >
-              {attraction.nom}
-            </button>
+            <NavLink
+              className="Attraction"
+              lien="ModifierAttraction"
+              texte={
+                <button key={index} idAttractions={attraction.id}>
+                  {attraction.nom}
+                </button>
+              }
+              setPage={setPage}
+            />
           ))}
         </ul>
 
         <div id="ListeUsers">
+          <h2>Gestion des utilisateurs</h2>
+
           <button onClick={displayUsers}>Liste des utilisateurs</button>
           <ul>
             {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}

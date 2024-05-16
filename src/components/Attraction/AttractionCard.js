@@ -4,7 +4,9 @@ import "./AttractionCard.css";
 function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
   const [comment, setComment] = useState(""); // State pour stocker le commentaire
-  const[note, setNote]=useState(0);
+  const [note, setNote] = useState(0);
+  const userToken = localStorage.getItem("usertoken");
+
   const handleClick = () => {
     setVisible(!visible); // Toggle visibility based on count value
     console.log(visible);
@@ -24,16 +26,25 @@ function AttractionCard(props) {
       if (this.readyState === 4) {
         // Handle response
         console.log("Comment posted:", this.responseText);
-        // Vous pouvez ajouter une logique pour actualiser les commentaires après leur publication
+        if (xhr.status !== 200) {
+          document.getElementById("ErrorMessage").innerText =
+            "Connectez-vous pour ajouter un commentaire";
+        } else {
+          props.updateAttractions();
+        } // Mise à jour de la liste des attractions dans le composant parent
       }
     });
     xhr.open(
       "POST",
-      "https://api.cogform.fr/attraction/" + props.id + "commentaire"
+      "https://api.cogform.fr/attraction/" + props.id + "/commentaire"
     );
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
     xhr.send(commentData);
+    setComment("");
+    setNote(0);
   };
 
   return (
@@ -71,9 +82,10 @@ function AttractionCard(props) {
               <p className="creation">Date de création: {props.creation}</p>
             </div>
             <h4>Commentaires</h4>
+            <p id="ErrorMessage"></p>
 
             <div className="commentaire">
-              <p>{props.commentaires}</p>
+              <ul>{props.commentaires}</ul>
               <form className="ajoutCommentaire" onSubmit={postComment}>
                 <input
                   className="input-field"
@@ -82,13 +94,14 @@ function AttractionCard(props) {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                 />
-                <input className="input-field"
-                type="number"
-                label="Note"
-                value={note}
-                min="0"
-                max="5"
-                onChange={(e) => setNote(e.target.value)}
+                <input
+                  className="input-field"
+                  type="number"
+                  label="Note"
+                  value={note}
+                  min="0"
+                  max="5"
+                  onChange={(e) => setNote(e.target.value)}
                 />
                 <button type="submit">Publier</button>
               </form>
