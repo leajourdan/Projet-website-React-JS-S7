@@ -10,19 +10,22 @@ function InfosParc(props) {
   useEffect(() => {
     const fetchData = () => {
       requete = new XMLHttpRequest();
-      requete.open("GET", "https://api.cogform.fr/parc");
-      requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-      requete.setRequestHeader("Content-Type", "application/json");
+
       requete.onreadystatechange = function () {
         if (requete.readyState === 4) {
           if (requete.status === 200) {
             setReponse(requete.responseText);
           } else {
             console.error("Error fetching data:", requete.statusText);
+            console.log(this.responseText);
           }
           setLoading(false); // Set loading state to false regardless of success or failure
         }
       };
+
+      requete.open("GET", "https://api.cogform.fr/parc");
+      requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+      requete.setRequestHeader("Content-Type", "application/json");
       requete.send();
     };
 
@@ -39,7 +42,8 @@ function InfosParc(props) {
 
   return (
     <div className="Infos">
-      {loading ? <p>Loading...</p> : <p>{reponse}</p>}
+      <h2> Bienvenue à {reponse.nom}</h2>
+      <p>{reponse.description}</p>
     </div>
   );
 }
