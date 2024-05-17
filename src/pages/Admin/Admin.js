@@ -94,6 +94,16 @@ function Admin({ setPage }) {
     xhr.send();
     // Ici, tu peux ajouter la logique pour promouvoir l'utilisateur
   };
+
+  function AfficherUsers() {
+    const userList = document.getElementById("ListUsers");
+    if (userList.style.display === "none") {
+      userList.style.display = "block"; // Afficher la liste des utilisateurs
+    } else {
+      userList.style.display = "none"; // Cacher la liste des utilisateurs
+    }
+  }
+
   const displayAttractions = (userToken) => {
     let requete = new XMLHttpRequest();
     requete.onreadystatechange = function () {
@@ -153,21 +163,36 @@ function Admin({ setPage }) {
       <div id="ListeUsers">
         <h2>Gestion des utilisateurs</h2>
 
-        <button>Liste des utilisateurs</button>
-        <ul>
-          {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
-          {Object.keys(users).map((userId) => (
-            <li key={userId}>
-              <span>{users[userId].pseudo}</span>
-              <button onClick={() => handleDeleteUser(userId)}>
-                Supprimer
-              </button>
-              <button onClick={() => handlePromoteToAdmin(userId)}>
-                Promouvoir en admin
-              </button>
-            </li>
-          ))}
-        </ul>
+        <button onClick={AfficherUsers}>Liste des utilisateurs</button>
+        <div id="ListUsers">
+  <ul>
+    {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
+    {Object.keys(users).map((userId) => (
+      <li key={userId}>
+        <span>
+          <img
+            src="https://img.icons8.com/?size=40&id=33191&format=png"
+            alt="Mickey"
+            style={{ width: "20px", marginRight: "5px" }}
+          />
+          {users[userId].pseudo}
+        </span>
+        <div id="bouton_users">
+          <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
+            Supprimer
+          </button>
+          {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
+          {!users[userId].admin ? (
+            <button id="Promote" onClick={() => handlePromoteToAdmin(userId)}>
+              Promouvoir en admin
+            </button>
+          ) : null}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
       </div>
       <div id="InfosParc">
         <h2>Informations sur le parc</h2>

@@ -81,3 +81,75 @@
   margin-bottom: 5%;
 
 }
+#ListeUsers {
+  margin: 20px 0;
+}
+
+#ListeUsers h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #007BFF; /* Couleur bleue Disney */
+}
+
+#ListUsers {
+  display: none; /* Cacher la liste d'utilisateurs par défaut */
+}
+
+#ListUsers ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+
+#ListUsers li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f9f9f9; /* Fond gris clair */
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+}
+
+#ListUsers span {
+  display: flex;
+  align-items: center;
+}
+
+#ListUsers span img {
+  width: 20px; /* Largeur fixe de l'image */
+  height: auto; /* Hauteur automatique pour éviter la déformation */
+  margin-left: 5px;
+}
+
+
+#ListUsers button {
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#Suppr:hover {
+  background-color: #c82333; /* Rouge foncé au survol */
+}
+
+#Promote:hover{
+  background-color: violet;
+}
+#ListUsers button + button {
+  margin-left: 10px; /* Marge entre les boutons */
+}
+
+#Suppr{
+  background-color: #dc3545; /* Rouge */
+}
+
+#Promote{
+  background-color: blueviolet;
+}
+#bouton_users{
+  justify-content: flex-end;
+}
