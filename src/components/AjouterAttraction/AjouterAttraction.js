@@ -8,32 +8,22 @@ function AjouterAttraction(props) {
     duree: "",
     age_minimum: "",
     image: "",
-    commentaires: "",
   });
 
   const uri = "https://api.cogform.fr/attraction";
 
-  const sendAttraction = ({
-    nom,
-    description,
-    duree,
-    age_minimum,
-    image,
-    commentaires,
-  }) => {
+  const sendAttraction = ({ nom, description, duree, age_minimum, image }) => {
     const data = JSON.stringify({
-      nom,
-      description,
+      nom: nom,
+      description: description,
       type: 0,
       status: true,
       duree: parseInt(duree, 10),
       age_minimum: parseInt(age_minimum, 10),
       date_creation: "2024-05-14",
-      image,
+      image: image,
       accessibilite: 0,
-      commentaires: commentaires,
-      id: 0,
-      attente: 0,
+      commentaires: [],
     });
     const userToken = localStorage.getItem("usertoken");
 
@@ -56,12 +46,10 @@ function AjouterAttraction(props) {
             duree: "",
             age_minimum: "",
             image: "",
-            commentaires: "",
-            attente: 0,
           });
         } else {
           console.error("Failed to add attraction. Status: ", xhr.status);
-          console.log;
+          console.log(this.responseText);
         }
       }
     };
@@ -132,15 +120,6 @@ function AjouterAttraction(props) {
               name="image"
               placeholder="Lien de l'image"
               value={formData.image}
-              onChange={handleChange}
-            />
-          </div>
-          <div className="input-fieldAjouter">
-            <input
-              type="text"
-              name="commentaires"
-              placeholder="Ajouter un commentaire"
-              value={formData.commentaires}
               onChange={handleChange}
             />
           </div>
