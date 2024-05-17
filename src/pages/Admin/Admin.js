@@ -152,7 +152,7 @@ function Admin({setPage}) {
       <div id="ListeUsers">
         <h2>Gestion des utilisateurs</h2>
 
-        <button onClick={displayUsers}>Liste des utilisateurs</button>
+        <button>Liste des utilisateurs</button>
         <ul>
           {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
           {Object.keys(users).map((userId) => (
