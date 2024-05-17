@@ -7,6 +7,7 @@ function Admin({setPage}) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
   const userToken = localStorage.getItem("usertoken");
+  let idAttractions;
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
@@ -129,21 +130,22 @@ function Admin({setPage}) {
           <AjouterAttraction />
         </div>
         <div className="ListeAttractionAdmin">
-          
-            <h2>Liste des attractions</h2>
-            <ul>
-              {attractions.map((attraction, index) => (
-                <NavLink
-                  className="Attraction"
-                  lien="ModifierAttraction"
-                  texte={
-                    <button key={index} idAttractions={attraction.id}>
-                      {attraction.nom}
-                    </button>}
-                  setPage={setPage}
-                />
-              ))}
-            </ul>
+          <h2>Liste des attractions</h2>
+          <ul>
+            {attractions.map((attraction, index) => (
+              <NavLink
+                className="Attraction"
+                lien="ModifierAttraction"
+                texte={
+                  <button key={index} idAttractions={attraction.id}>
+                    {attraction.nom}
+                  </button>
+                }
+                setPage={setPage}
+              />
+            ))}
+            {console.log(idAttractions)}
+          </ul>
         </div>
       </div>
 

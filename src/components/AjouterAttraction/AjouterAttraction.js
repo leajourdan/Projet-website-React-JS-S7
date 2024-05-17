@@ -9,7 +9,6 @@ function AjouterAttraction(props) {
     age_minimum: "",
     image: "",
     commentaires: "",
-    
   });
 
   const uri = "https://api.cogform.fr/attraction";
@@ -21,7 +20,6 @@ function AjouterAttraction(props) {
     age_minimum,
     image,
     commentaires,
-    attente,
   }) => {
     const data = JSON.stringify({
       nom,
@@ -35,7 +33,7 @@ function AjouterAttraction(props) {
       accessibilite: 0,
       commentaires: commentaires,
       id: 0,
-      attente: 0
+      attente: 0,
     });
     const userToken = localStorage.getItem("usertoken");
 
@@ -49,8 +47,8 @@ function AjouterAttraction(props) {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
           console.log("Attraction added successfully");
-           document.getElementById("ErrorMessage").innerText =
-             "Attraction ajoutée";
+          document.getElementById("ErrorMessage").innerText =
+            "Attraction ajoutée";
           // Réinitialiser les valeurs du formulaire après l'ajout
           setFormData({
             nom: "",
@@ -85,11 +83,11 @@ function AjouterAttraction(props) {
   };
 
   return (
-    <div className="wrapperAdminForm">
-      <form onSubmit={handleSubmit} className="myattraction">
-        <div className="parent">
+    <div className="AjouterAttraction">
+      <div className="wrapperAdminForm">
+        <form onSubmit={handleSubmit} className="myattraction">
           <h2 id="AjouterAttraction">Ajouter une attraction</h2>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter">
             <input
               type="text"
               name="nom"
@@ -99,7 +97,7 @@ function AjouterAttraction(props) {
               required
             />
           </div>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter">
             <input
               type="text"
               name="description"
@@ -109,7 +107,7 @@ function AjouterAttraction(props) {
               required
             />
           </div>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter">
             <input
               type="number"
               name="duree"
@@ -119,7 +117,7 @@ function AjouterAttraction(props) {
               required
             />
           </div>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter">
             <input
               type="number"
               name="age_minimum"
@@ -128,7 +126,7 @@ function AjouterAttraction(props) {
               onChange={handleChange}
             />
           </div>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter" id="imageAjouter">
             <input
               type="url"
               name="image"
@@ -137,7 +135,7 @@ function AjouterAttraction(props) {
               onChange={handleChange}
             />
           </div>
-          <div className="input-fieldAdmin">
+          <div className="input-fieldAjouter">
             <input
               type="text"
               name="commentaires"
@@ -146,22 +144,13 @@ function AjouterAttraction(props) {
               onChange={handleChange}
             />
           </div>
-          <div className="input-fieldAdmin">
-            <input
-              type="number"
-              name="attente"
-              placeholder="Temps d'attente"
-              value={formData.attente}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <button type="submit" className="buttonAdmin">
+
+          <button type="submit" className="buttonAjouter">
             Enregistrer
           </button>
           <p id="ErrorMessage"></p>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }
