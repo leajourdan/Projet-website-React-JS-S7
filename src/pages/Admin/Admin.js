@@ -8,6 +8,7 @@ function Admin({setPage}) {
   const [attractions, setAttractions] = useState([]);
   const userToken = localStorage.getItem("usertoken");
   let idAttractions;
+  
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
