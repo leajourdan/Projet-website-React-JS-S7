@@ -9,7 +9,10 @@ function Admin({setPage}) {
   const userToken = localStorage.getItem("usertoken");
   let idAttractions;
   
-
+  useEffect(() => {
+    displayAttractions(userToken);
+    displayUsers(userToken);
+  }, [attractions]);
 
   const displayUsers = (userToken) => {
     var xhr = new XMLHttpRequest();
@@ -88,12 +91,27 @@ function Admin({setPage}) {
     xhr.send();
     // Ici, tu peux ajouter la logique pour promouvoir l'utilisateur
   };
+  const displayAttractions = (userToken) => {
+    let requete = new XMLHttpRequest();
+    requete.onreadystatechange = function () {
+      if (requete.readyState === 4) {
+        if (requete.status === 200) {
+          let attractionList = JSON.parse(requete.responseText);
+          setAttractions(attractionList);
+        } else {
+          console.error("Error fetching attractions:", requete.status);
+        }
+      }
+    };
 
+    requete.open("GET", "https://api.cogform.fr/attraction");
+    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    requete.setRequestHeader("Authorization", "Bearer " + userToken);
+    requete.setRequestHeader("Content-Type", "application/json");
+    requete.send();
+  };
 
   
-  useEffect(() => {
-    displayUsers();
-  }, []);
 
   return (
     <div className="page-admin">
