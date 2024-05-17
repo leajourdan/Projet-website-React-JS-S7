@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./ModifierAttraction.css";
 
-function ModifierAttraction(props) {
+function ModifierAttraction({ setPage }) {
   return (
     <div className="wrapperAdminForm">
       <form action="#" className="myattraction" /*onSubmit={handleSubmit}*/>

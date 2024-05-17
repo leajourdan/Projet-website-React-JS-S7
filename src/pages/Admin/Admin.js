@@ -3,11 +3,9 @@ import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 import NavLink from "../../components/NavLink/NavLink";
 
-function Admin(props, {setPage}) {
+function Admin({setPage}) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
-  const [details, setDetails] = useState([]);
-  let idAtt = props.idAttractions;
   const userToken = localStorage.getItem("usertoken");
   useEffect(() => {
     displayAttractions(userToken);
@@ -141,8 +139,7 @@ function Admin(props, {setPage}) {
                   texte={
                     <button key={index} idAttractions={attraction.id}>
                       {attraction.nom}
-                    </button>
-                  }
+                    </button>}
                   setPage={setPage}
                 />
               ))}

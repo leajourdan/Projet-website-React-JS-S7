@@ -23,9 +23,7 @@ function App() {
         {page === "form" && <Form setPage={setPage} />}
         {page === "register" && <Register setPage={setPage} />}
         {page === "admin" && <Admin setPage={setPage} />}
-        {page === "ModifierAttraction" && (
-          <ModifierAttraction setPage={setPage} />
-        )}
+        {page === "ModifierAttraction" && <ModifierAttraction setPage={setPage} />}
       </div>
     </div>
   );
