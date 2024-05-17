@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import "./ModifierAttraction.css";
 
-function ModifierAttraction({ setPage}, idAttractions) {
+function ModifierAttraction({ setPage}) {
    idAttractions;
   console.log(idAttractions);
- /*  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
      nom: "",
      description: "",
      duree: "",
@@ -60,7 +60,7 @@ function ModifierAttraction({ setPage}, idAttractions) {
       }
     };
     xhr.send(data); 
-  };*/
+  };
   return (
     <div className="FormModifier">
       <div className="wrapperModifier">
