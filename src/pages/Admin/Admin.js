@@ -11,7 +11,7 @@ function Admin({setPage}) {
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
-  }, [attractions]);
+  },);
 
   const displayUsers = (userToken) => {
     var xhr = new XMLHttpRequest();
@@ -111,9 +111,6 @@ function Admin({setPage}) {
   };
 
   
-  useEffect(() => {
-    displayAttractions();
-  }, []);
 
   return (
     <div className="page-admin">
