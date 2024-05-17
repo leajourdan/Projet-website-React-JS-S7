@@ -146,12 +146,15 @@ function Admin({ setPage }) {
                 className="Attraction"
                 lien="ModifierAttraction"
                 texte={
-                  <button
-                    key={index}
-                    onClick={() => handleAttractionClick(attraction.id)}
-                  >
-                    {attraction.nom}
-                  </button>
+                  <div>
+                    <br></br>
+                    <button
+                      key={index}
+                      onClick={() => handleAttractionClick(attraction.id)}
+                    >
+                      {attraction.nom}
+                    </button>
+                  </div>
                 }
                 setPage={setPage}
               />
@@ -165,34 +168,36 @@ function Admin({ setPage }) {
 
         <button onClick={AfficherUsers}>Liste des utilisateurs</button>
         <div id="ListUsers">
-  <ul>
-    {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
-    {Object.keys(users).map((userId) => (
-      <li key={userId}>
-        <span>
-          <img
-            src="https://img.icons8.com/?size=40&id=33191&format=png"
-            alt="Mickey"
-            style={{ width: "20px", marginRight: "5px" }}
-          />
-          {users[userId].pseudo}
-        </span>
-        <div id="bouton_users">
-          <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
-            Supprimer
-          </button>
-          {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
-          {!users[userId].admin ? (
-            <button id="Promote" onClick={() => handlePromoteToAdmin(userId)}>
-              Promouvoir en admin
-            </button>
-          ) : null}
+          <ul>
+            {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
+            {Object.keys(users).map((userId) => (
+              <li key={userId}>
+                <span>
+                  <img
+                    src="https://img.icons8.com/?size=40&id=33191&format=png"
+                    alt="Mickey"
+                    style={{ width: "20px", marginRight: "5px" }}
+                  />
+                  {users[userId].pseudo}
+                </span>
+                <div id="bouton_users">
+                  <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
+                    Supprimer
+                  </button>
+                  {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
+                  {!users[userId].admin ? (
+                    <button
+                      id="Promote"
+                      onClick={() => handlePromoteToAdmin(userId)}
+                    >
+                      Promouvoir en admin
+                    </button>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </li>
-    ))}
-  </ul>
-</div>
-
       </div>
       <div id="InfosParc">
         <h2>Informations sur le parc</h2>

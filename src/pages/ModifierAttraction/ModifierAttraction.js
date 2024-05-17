@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./ModifierAttraction.css";
 
 function ModifierAttraction({ setPage }) {
@@ -13,7 +13,37 @@ function ModifierAttraction({ setPage }) {
     commentaires: "",
   });
 
+  const [message, setMessage] = useState("");
+
   let uri = "https://api.cogform.fr/attraction/";
+
+  useEffect(() => {
+    fetchAttractionDetails();
+  }, []);
+
+  const fetchAttractionDetails = () => {
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", uri + attractionId);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        const data = JSON.parse(xhr.responseText);
+        setFormData({
+          nom: data.nom,
+          description: data.description,
+          duree: data.duree.toString(),
+          age_minimum: data.age_minimum.toString(),
+          image: data.image,
+          commentaires: data.commentaires.join(", "),
+        });
+      }
+    };
+    xhr.send();
+  };
 
   const ModifierAttraction = ({
     nom,
@@ -48,12 +78,13 @@ function ModifierAttraction({ setPage }) {
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
-          console.log("Attraction modifiée");
-          document.getElementById("ErrorMessage").innerText =
-            "Attraction modifiée";
+          setMessage("Attraction modifiée");
+          setTimeout(() => {
+            setMessage("");
+            setPage("admin");
+          }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
-          console.error("Failed to add attraction. Status: ", xhr.status);
-          console.log;
+          console.error("Failed to modify attraction. Status: ", xhr.status);
         }
       }
     };
@@ -61,13 +92,20 @@ function ModifierAttraction({ setPage }) {
   };
 
   const deleteAttraction = () => {
+    const userToken = localStorage.getItem("usertoken");
+
     var xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
       if (this.readyState === 4) {
         if (this.status === 200) {
-          console.log("attraction supprimée");
+          console.log("Attraction supprimée");
+          setMessage("Attraction supprimée");
+          setTimeout(() => {
+            setMessage("");
+            setPage("admin");
+          }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
-          console.error("ca marche paaas", xhr.status);
+          console.error("Failed to delete attraction. Status: ", xhr.status);
         }
       }
     };
@@ -82,15 +120,19 @@ function ModifierAttraction({ setPage }) {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    // Mettre à jour l'état du formulaire avec les nouvelles valeurs
     setFormData({
       ...formData,
       [name]: value,
     });
   };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    ModifierAttraction(formData);
+    ModifierAttraction({
+      ...formData,
+      duree: parseInt(formData.duree, 10),
+      age_minimum: parseInt(formData.age_minimum, 10),
+    });
   };
 
   return (
@@ -103,6 +145,7 @@ function ModifierAttraction({ setPage }) {
             <div className="input-fieldModifier">
               <input
                 type="text"
+                name="nom"
                 placeholder="Nom de l'attraction"
                 value={formData.nom}
                 onChange={handleChange}
@@ -112,6 +155,7 @@ function ModifierAttraction({ setPage }) {
             <div className="input-fieldModifier">
               <input
                 type="text"
+                name="description"
                 placeholder="Description"
                 value={formData.description}
                 onChange={handleChange}
@@ -121,6 +165,7 @@ function ModifierAttraction({ setPage }) {
             <div className="input-fieldModifier">
               <input
                 type="number"
+                name="duree"
                 placeholder="Durée en minutes"
                 value={formData.duree}
                 onChange={handleChange}
@@ -132,6 +177,7 @@ function ModifierAttraction({ setPage }) {
             <div className="input-fieldModifier">
               <input
                 type="number"
+                name="age_minimum"
                 placeholder="Age minimum"
                 value={formData.age_minimum}
                 onChange={handleChange}
@@ -140,6 +186,7 @@ function ModifierAttraction({ setPage }) {
             <div className="input-fieldModifier">
               <input
                 type="url"
+                name="image"
                 placeholder="Lien de l'image"
                 value={formData.image}
                 onChange={handleChange}
@@ -151,17 +198,18 @@ function ModifierAttraction({ setPage }) {
               Enregistrer les modifications
             </button>
             <button
-              type="submit"
+              type="button"
               className="buttonSupp"
               onClick={deleteAttraction}
             >
               Supprimer
             </button>
           </div>
-          <p id="ErrorMessage"></p>
+          <p id="ErrorMessage">{message}</p>
         </form>
       </div>
     </div>
   );
 }
+
 export default ModifierAttraction;
