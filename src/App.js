@@ -8,6 +8,7 @@ import Billets from "./pages/Billets/Billets";
 import Liste_Attraction from "./pages/Liste_Attractions/Liste_Attractions";
 import Admin from "./pages/Admin/Admin";
 import ModifierAttraction from "./pages/ModifierAttraction/ModifierAttraction";
+import ModifierTarif from "./pages/ModifierTarif/ModifierTarif";
 function App() {
   const [page, setPage] = useState("home");
 
@@ -24,6 +25,7 @@ function App() {
         {page === "register" && <Register setPage={setPage} />}
         {page === "admin" && <Admin setPage={setPage} />}
         {page === "ModifierAttraction" && <ModifierAttraction setPage={setPage} />}
+        {page === "ModifierTarif" && <ModifierTarif setPage={setPage} />}
       </div>
     </div>
   );

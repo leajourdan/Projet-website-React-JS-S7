@@ -30,6 +30,12 @@ function Register(props) {
     <div className="registerdiv">
       <div className="register">
         <div className="wrapperRegister">
+          <button
+            className="bouton_retour"
+            onClick={(e) => props.setPage("home")}
+          >
+            Retour à l'accueil
+          </button>
           <form action="#" id="myform">
             <h2>S'inscrire</h2>
             <div className="input-field">

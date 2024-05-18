@@ -2,19 +2,26 @@ import React, { useState, useEffect } from "react";
 import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 import NavLink from "../../components/NavLink/NavLink";
+import AjouterTarif from "../../components/Ajouter Tarif/AjouterTarif";
 
 function Admin({ setPage }) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
+  const [tarif, setTarif] = useState([]); 
   const userToken = localStorage.getItem("usertoken");
 
   const handleAttractionClick = (attractionId) => {
     localStorage.setItem("attractionId", attractionId);
     setPage("ModifierAttraction");
-  }; // Changer la page vers ModifierAttraction
+  };
+    const handleTarifClick = (TarifId) => {
+      localStorage.setItem("TarifId", TarifId);
+      setPage("ModifierTarif");
+    }; // Changer la page vers ModifierTarif
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
+    displayTarifs(userToken);
   }, [attractions]);
 
   const displayUsers = (userToken) => {
@@ -95,14 +102,6 @@ function Admin({ setPage }) {
     // Ici, tu peux ajouter la logique pour promouvoir l'utilisateur
   };
 
-  function AfficherUsers() {
-    const userList = document.getElementById("ListUsers");
-    if (userList.style.display === "none") {
-      userList.style.display = "block"; // Afficher la liste des utilisateurs
-    } else {
-      userList.style.display = "none"; // Cacher la liste des utilisateurs
-    }
-  }
 
   const displayAttractions = (userToken) => {
     let requete = new XMLHttpRequest();
@@ -123,7 +122,25 @@ function Admin({ setPage }) {
     requete.setRequestHeader("Content-Type", "application/json");
     requete.send();
   };
+  const displayTarifs = (userToken) => {
+    let requete = new XMLHttpRequest();
+    requete.onreadystatechange = function () {
+      if (requete.readyState === 4) {
+        if (requete.status === 200) {
+          let tarifList = JSON.parse(requete.responseText);
+          setTarif(tarifList);
+        } else {
+          console.error("Error fetching tarifs:", requete.status);
+        }
+      }
+    };
 
+    requete.open("GET", "https://api.cogform.fr/tarif");
+    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    requete.setRequestHeader("Authorization", "Bearer " + userToken);
+    requete.setRequestHeader("Content-Type", "application/json");
+    requete.send();
+  };
   return (
     <div className="page-admin">
       <div className="HeaderAdmin">
@@ -162,11 +179,39 @@ function Admin({ setPage }) {
           </ul>
         </div>
       </div>
+      <div className="tarif">
+        <div className="AjouterTarif">
+          <AjouterTarif />
+        </div>
+        <div className="ListeTarifAdmin">
+          <h2>Liste des tarifs</h2>
+          <ul>
+            {tarif.map((tarif, index) => (
+              <NavLink
+                className="Tarif"
+                lien="ModifierTarif"
+                texte={
+                  <div>
+                    <br></br>
+                    <button
+                      key={index}
+                      onClick={() => handleTarifClick(tarif.id)}
+                    >
+                      {tarif.nom}
+                    </button>
+                  </div>
+                }
+                setPage={setPage}
+              />
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <div id="ListeUsers">
         <h2>Gestion des utilisateurs</h2>
 
-        <button onClick={AfficherUsers}>Liste des utilisateurs</button>
+        <button>Liste des utilisateurs</button>
         <div id="ListUsers">
           <ul>
             {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
@@ -181,10 +226,6 @@ function Admin({ setPage }) {
                   {users[userId].pseudo}
                 </span>
                 <div id="bouton_users">
-                  <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
-                    Supprimer
-                  </button>
-                  {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
                   {!users[userId].admin ? (
                     <button
                       id="Promote"
@@ -193,6 +234,10 @@ function Admin({ setPage }) {
                       Promouvoir en admin
                     </button>
                   ) : null}
+                  <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
+                    Supprimer
+                  </button>
+                  {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
                 </div>
               </li>
             ))}
