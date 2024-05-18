@@ -1,20 +1,49 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./ModifierAttraction.css";
 
-function ModifierAttraction({ setPage}) {
-   idAttractions;
-  console.log(idAttractions);
-  const [formData, setFormData] = useState({
-     nom: "",
-     description: "",
-     duree: "",
-     age_minimum: "",
-     image: "",
-     commentaires: "",
-   });
+function ModifierAttraction({ setPage }) {
+  const attractionId = localStorage.getItem("attractionId");
 
-  const users = document.getElementById("users");
+  const [formData, setFormData] = useState({
+    nom: "",
+    description: "",
+    duree: "",
+    age_minimum: "",
+    image: "",
+    commentaires: "",
+  });
+
+  const [message, setMessage] = useState("");
+
   let uri = "https://api.cogform.fr/attraction/";
+
+  useEffect(() => {
+    fetchAttractionDetails();
+  }, []);
+
+  const fetchAttractionDetails = () => {
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", uri + attractionId);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        const data = JSON.parse(xhr.responseText);
+        setFormData({
+          nom: data.nom,
+          description: data.description,
+          duree: data.duree.toString(),
+          age_minimum: data.age_minimum.toString(),
+          image: data.image,
+          commentaires: data.commentaires.join(", "),
+        });
+      }
+    };
+    xhr.send();
+  };
 
   const ModifierAttraction = ({
     nom,
@@ -22,7 +51,6 @@ function ModifierAttraction({ setPage}) {
     duree,
     age_minimum,
     image,
-    commentaires,
   }) => {
     var data = JSON.stringify({
       nom,
@@ -34,7 +62,7 @@ function ModifierAttraction({ setPage}) {
       date_creation: "2024-05-14",
       image,
       accessibilite: 0,
-      commentaires: commentaires,
+      commentaires: [],
       id: 0,
       attente: 0,
     });
@@ -42,7 +70,7 @@ function ModifierAttraction({ setPage}) {
 
     var xhr = new XMLHttpRequest();
 
-    xhr.open("PUT", uri + idAttraction);
+    xhr.open("PUT", uri + attractionId);
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.setRequestHeader("Authorization", "Bearer " + userToken);
@@ -50,56 +78,138 @@ function ModifierAttraction({ setPage}) {
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
-          console.log("Attraction modifiée");
-          document.getElementById("ErrorMessage").innerText =
-            "Attraction modifiée";
+          setMessage("Attraction modifiée");
+          setTimeout(() => {
+            setMessage("");
+            setPage("admin");
+          }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
-          console.error("Failed to add attraction. Status: ", xhr.status);
-          console.log;
+          console.error("Failed to modify attraction. Status: ", xhr.status);
         }
       }
     };
-    xhr.send(data); 
+    xhr.send(data);
   };
+
+  const deleteAttraction = () => {
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+      if (this.readyState === 4) {
+        if (this.status === 200) {
+          console.log("Attraction supprimée");
+          setMessage("Attraction supprimée");
+          setTimeout(() => {
+            setMessage("");
+            setPage("admin");
+          }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
+        } else {
+          console.error("Failed to delete attraction. Status: ", xhr.status);
+        }
+      }
+    };
+
+    xhr.open("DELETE", uri + attractionId);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.send();
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    ModifierAttraction({
+      ...formData,
+      duree: parseInt(formData.duree, 10),
+      age_minimum: parseInt(formData.age_minimum, 10),
+    });
+  };
+
   return (
     <div className="FormModifier">
       <div className="wrapperModifier">
-        <form action="#" className="myattraction" /*onSubmit={handleSubmit}*/>
+        <form action="#" className="myattraction" onSubmit={handleSubmit}>
           <h2 id="ModifierAttraction">Modifier l'attraction</h2>
 
           <div className="part">
             <div className="input-fieldModifier">
-              <input type="text" placeholder="Nom de l'attraction" required />
+              <input
+                type="text"
+                name="nom"
+                placeholder="Nom de l'attraction"
+                value={formData.nom}
+                onChange={handleChange}
+                required
+              />
             </div>
             <div className="input-fieldModifier">
-              <input type="text" placeholder="Description" required />
+              <input
+                type="text"
+                name="description"
+                placeholder="Description"
+                value={formData.description}
+                onChange={handleChange}
+                required
+              />
             </div>
             <div className="input-fieldModifier">
-              <input type="number" placeholder="Durée en minutes" required />
+              <input
+                type="number"
+                name="duree"
+                placeholder="Durée en minutes"
+                value={formData.duree}
+                onChange={handleChange}
+                required
+              />
             </div>
           </div>
           <div className="part">
             <div className="input-fieldModifier">
-              <input type="number" placeholder="Age minimum" />
+              <input
+                type="number"
+                name="age_minimum"
+                placeholder="Age minimum"
+                value={formData.age_minimum}
+                onChange={handleChange}
+              />
             </div>
             <div className="input-fieldModifier">
-              <input type="url" placeholder="Lien de l'image" />
-            </div>
-            <div className="input-fieldModifier">
-              <input type="text" placeholder="Ajouter un commentaire" />
+              <input
+                type="url"
+                name="image"
+                placeholder="Lien de l'image"
+                value={formData.image}
+                onChange={handleChange}
+              />
             </div>
           </div>
           <div className="BoutonsModifier">
             <button type="submit" className="buttonModif">
               Enregistrer les modifications
             </button>
-            <button type="submit" className="buttonSupp">
-              Suppprimer
+            <button
+              type="button"
+              className="buttonSupp"
+              onClick={deleteAttraction}
+            >
+              Supprimer
             </button>
           </div>
+          <p id="ErrorMessage">{message}</p>
         </form>
       </div>
     </div>
   );
 }
+
 export default ModifierAttraction;

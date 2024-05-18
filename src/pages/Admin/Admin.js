@@ -7,19 +7,16 @@ function Admin({ setPage }) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
   const userToken = localStorage.getItem("usertoken");
-  const [idAttractions, setIdAttractions] = useState(null); // State pour stocker l'ID de l'attraction sélectionnée
 
   const handleAttractionClick = (attractionId) => {
-    setIdAttractions(attractionId); // Stocker l'ID de l'attraction sélectionnée
+    localStorage.setItem("attractionId", attractionId);
     setPage("ModifierAttraction");
   }; // Changer la page vers ModifierAttraction
-    useEffect(() => {
-      displayAttractions(userToken);
-      displayUsers(userToken);
-    }, [attractions]);
- 
+  useEffect(() => {
+    displayAttractions(userToken);
+    displayUsers(userToken);
+  }, [attractions]);
 
- 
   const displayUsers = (userToken) => {
     var xhr = new XMLHttpRequest();
     let uri = "https://api.cogform.fr/users";
@@ -141,12 +138,15 @@ function Admin({ setPage }) {
                 className="Attraction"
                 lien="ModifierAttraction"
                 texte={
-                  <button
-                    key={index}
-                    onClick={() => handleAttractionClick(attraction.id)}
-                  >
-                    {attraction.nom}
-                  </button>
+                  <div>
+                    <br></br>
+                    <button
+                      key={index}
+                      onClick={() => handleAttractionClick(attraction.id)}
+                    >
+                      {attraction.nom}
+                    </button>
+                  </div>
                 }
                 setPage={setPage}
               />
