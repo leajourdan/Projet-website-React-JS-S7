@@ -118,6 +118,29 @@ function ModifierAttraction({ setPage }) {
     xhr.send();
   };
 
+  const deleteComment = () => {
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+      if (this.readyState === 4) {
+        if (this.status === 200) {
+          console.log("Commentaire supprimé");
+          setMessage("Commentaire supprimé");
+        } else {
+          console.error("Failed to delete comment. Status: ", xhr.status);
+        }
+      }
+    };
+
+    xhr.open("DELETE", "https://api.cogform.fr/commentaire/" + commentaireId);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.send();
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -143,30 +166,31 @@ function ModifierAttraction({ setPage }) {
 
           <div className="part">
             <div className="input-fieldModifier">
+              <label for="nom">Nom de l'attraction</label>
               <input
                 type="text"
                 name="nom"
-                placeholder="Nom de l'attraction"
                 value={formData.nom}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="input-fieldModifier">
+              <label for="description">Description</label>
               <input
                 type="text"
                 name="description"
-                placeholder="Description"
                 value={formData.description}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="input-fieldModifier">
+              <label for="duree">Durée en minutes</label>
+
               <input
                 type="number"
                 name="duree"
-                placeholder="Durée en minutes"
                 value={formData.duree}
                 onChange={handleChange}
                 required
@@ -175,19 +199,21 @@ function ModifierAttraction({ setPage }) {
           </div>
           <div className="part">
             <div className="input-fieldModifier">
+              <label for="age_minimum">Âge minimum</label>
+
               <input
                 type="number"
                 name="age_minimum"
-                placeholder="Age minimum"
                 value={formData.age_minimum}
                 onChange={handleChange}
               />
             </div>
             <div className="input-fieldModifier">
+              <label for="image">Lien de l'image</label>
+
               <input
                 type="url"
                 name="image"
-                placeholder="Lien de l'image"
                 value={formData.image}
                 onChange={handleChange}
               />
@@ -208,6 +234,43 @@ function ModifierAttraction({ setPage }) {
           <p id="ErrorMessage">{message}</p>
         </form>
       </div>
+
+      <div className="wrapperModifier"></div>
+      <form action="#" className="myComments" >
+        <h2 id="DeleteComments">Liste des commentaire</h2>
+
+        <div className="part">
+                <ul>
+                  {formData.commentaires.map((e, index) =>{
+                    commentaireId= e.id;
+                    return (
+                      <li key={index}>
+                        <div className="input-fieldModifier">
+                          <div>
+                            {" "}
+                            {e.user_id} a écrit: {e.commentaire}
+                          </div>{" "}
+                          <span></span> <div>- Note: {e.note}/5 </div> <br></br>
+                        </div>
+                        <div className="BoutonsModifier">
+                          <button
+                            type="button"
+                            className="buttonSupp"
+                            onClick={deleteComment}
+                          >
+                            Supprimer
+                          </button>
+                        </div>
+                        <p id="ErrorMessage">{message}</p>
+                      </li>
+                    );})}
+                </ul>
+              
+            
+        </div>
+
+        
+      </form>
     </div>
   );
 }

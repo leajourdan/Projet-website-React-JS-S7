@@ -4,8 +4,8 @@ import "./Liste_Attraction.css";
 
 function Liste_Attraction({ setPage }) {
   const [attractions, setAttractions] = useState([]);
-  const [idAtt, setIdAtt] = useState([]);
-  const [selectedAttractionId, setSelectedAttractionId] = useState(null);
+  const [message, setMessage] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false); // Etat pour vérifier si l'utilisateur est admin
 
   const displayAttractions = () => {
     let requete = new XMLHttpRequest();
@@ -28,23 +28,42 @@ function Liste_Attraction({ setPage }) {
 
   useEffect(() => {
     displayAttractions();
+    checkIfAdmin(); // Vérifier si l'utilisateur est un admin
   }, []);
 
-  useEffect(() => {
-    attractions.forEach((element) => {
-      let idAttractions = element.id;
-      setIdAtt(idAttractions);
-    });
-  }, [attractions]);
+  const checkIfAdmin = () => {
+    const userRole = localStorage.getItem("isAdmin");
+    setIsAdmin(userRole);
+  };
 
-  console.log(idAtt);
+  const deleteComment = (commentId) => {
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function () {
+      if (this.readyState === 4) {
+        if (this.status === 200) {
+          console.log("Commentaire supprimé");
+          setMessage("Commentaire supprimé");
+          displayAttractions(); // Refresh attractions to update comments
+        } else {
+          console.error("Failed to delete comment. Status: ", xhr.status);
+        }
+      }
+    };
+
+    xhr.open("DELETE", "https://api.cogform.fr/commentaire/" + commentId);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.send();
+  };
 
   return (
     <div className="containerAttraction">
       <ul>
         {attractions.map((attraction, index) => {
-          console.log(attraction.commentaires);
-
           return (
             <AttractionCard
               key={index}
@@ -55,18 +74,43 @@ function Liste_Attraction({ setPage }) {
               duree={attraction.duree}
               age_minimum={attraction.age_minimum}
               creation={attraction.date_creation}
-              commentaires={attraction.commentaires.map((e, index) => (
-                <li key={index}>
-                  <div> {e.commentaire}</div> <div>- Note: {e.note}/5</div>
-                </li>
-              ))}
+              commentaires={
+                <ul>
+                  {attraction.commentaires.map((e, index) => (
+                    <li key={index}>
+                      <div className="comm">
+                        <div className="corpsComm">
+                          <div>
+                            {e.user_id} a écrit: {e.commentaire}
+                          </div>
+                          <span></span>
+                          <div>- Note: {e.note}/5 </div>
+                          <br></br>
+                        </div>
+                        <div className="boutonSuppComm">
+                          {isAdmin && (
+                            <button
+                              className="buttonSupp"
+                              onClick={() => deleteComment(e.id)}
+                            >
+                              Supprimer
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              }
               id={attraction.id}
               updateAttractions={displayAttractions}
             />
-          ); // &emsp; pour mettre un espace dans le paragraphe
+          );
         })}
       </ul>
+      {message && <p>{message}</p>}
     </div>
   );
 }
+
 export default Liste_Attraction;

@@ -35,6 +35,8 @@ function Form(props) {
       const token = response.token;
       localStorage.setItem("usertoken", token);
       fetchUserInfo(token);
+      const status= response.admin;
+      localStorage.setItem("isAdmin", status);
       // Redirect or update UI to indicate successful login
     } else {
       document.getElementById("ErrorMessage").innerText =

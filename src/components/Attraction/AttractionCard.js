@@ -5,7 +5,11 @@ function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
   const [comment, setComment] = useState(""); // State pour stocker le commentaire
   const [note, setNote] = useState(0);
+
   const userToken = localStorage.getItem("usertoken");
+
+
+
 
   const handleClick = () => {
     setVisible(!visible); // Toggle visibility based on count value
@@ -54,7 +58,7 @@ function AttractionCard(props) {
 
         <div className="card_data">
           <span className="card_description">
-            Temps d'attente: {props.attente}
+            Temps d'attente: {props.attente} min
           </span>
           <h2 className="card_title">{props.nom}</h2>
           <a onClick={handleClick} className="card_button">
@@ -84,7 +88,7 @@ function AttractionCard(props) {
             <h4>Commentaires</h4>
             <p id="ErrorMessage"></p>
 
-            <div className="commentaire">
+            <div className="commentaireSection">
               <ul>{props.commentaires}</ul>
               <form className="ajoutCommentaire" onSubmit={postComment}>
                 <input
@@ -94,10 +98,11 @@ function AttractionCard(props) {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                 />
+                <label htmlFor="note">Note:</label>
+
                 <input
                   className="input-field"
                   type="number"
-                  label="Note"
                   value={note}
                   min="0"
                   max="5"
