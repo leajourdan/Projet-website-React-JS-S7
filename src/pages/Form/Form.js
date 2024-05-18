@@ -77,6 +77,9 @@ function Form(props) {
   return (
     <div className="form">
       <div className="wrapper">
+        <button className="bouton_retour" onClick={(e) => props.setPage("home")}>
+          Retour à l'accueil
+        </button>
         <form action="#" className="myform" onSubmit={handleSubmit}>
           <h2>Se connecter</h2>
           <p id="ErrorMessage"></p>

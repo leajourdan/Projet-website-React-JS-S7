@@ -138,6 +138,12 @@ function ModifierAttraction({ setPage }) {
   return (
     <div className="FormModifier">
       <div className="wrapperModifier">
+        <button
+          className="bouton_retour"
+          onClick={(e) => setPage("admin")}
+        >
+          Retour
+        </button>
         <form action="#" className="myattraction" onSubmit={handleSubmit}>
           <h2 id="ModifierAttraction">Modifier l'attraction</h2>
 
