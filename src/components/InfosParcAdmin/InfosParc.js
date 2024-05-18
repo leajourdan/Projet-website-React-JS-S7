@@ -2,49 +2,115 @@ import React, { useState, useEffect } from "react";
 import "./InfosParc.css";
 
 function InfosParc(props) {
-  const [reponse, setReponse] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [formData, setFormData] = useState({
+    nom: "",
+    description: "",
+  });
 
-  let requete; // Declare requete variable outside the useEffect hook
+  const [message, setMessage] = useState("");
+
+  let uri = "https://api.cogform.fr/parc";
+  let dataParc;
 
   useEffect(() => {
-    const fetchData = () => {
-      requete = new XMLHttpRequest();
+    fetchTarifDetails();
+  }, []);
 
-      requete.onreadystatechange = function () {
-        if (requete.readyState === 4) {
-          if (requete.status === 200) {
-            setReponse(requete.responseText);
-          } else {
-            console.error("Error fetching data:", requete.statusText);
-            console.log(this.responseText);
-          }
-          setLoading(false); // Set loading state to false regardless of success or failure
-        }
-      };
+  const fetchTarifDetails = () => {
+    const userToken = localStorage.getItem("usertoken");
 
-      requete.open("GET", "https://api.cogform.fr/parc");
-      requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-      requete.setRequestHeader("Content-Type", "application/json");
-      requete.send();
-    };
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", uri);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
 
-    fetchData();
-
-    // Clean up function
-    return () => {
-      // Abort the request if the component unmounts before the request is complete
-      if (requete) {
-        requete.abort();
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        dataParc = JSON.parse(xhr.responseText);
+        setFormData({
+          nom: dataParc.nom,
+          description: dataParc.description,
+          id: dataParc.id,
+        });
       }
     };
-  }, []); // Empty dependency array ensures useEffect runs only once on mount
+    xhr.send();
+  };
+
+  const ModifierInfo = ({ nom, description, id }) => {
+    var data = JSON.stringify({
+      nom,
+      description,
+      id,
+    });
+    const userToken = localStorage.getItem("usertoken");
+
+    var xhr = new XMLHttpRequest();
+    uri = "https://api.cogform.fr/parc";
+
+    xhr.open("PUT", uri);
+    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          setMessage("Infos modifiées");
+        } else {
+          console.error("Failed to modify Info. Status: ", xhr.status);
+        }
+      }
+    };
+    xhr.send(data);
+  };
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    ModifierInfo({
+      ...formData,
+    });
+  };
 
   return (
-    <div className="Infos">
-      <h2> Bienvenue à {reponse.nom}</h2>
-      <p>{reponse.description}</p>
-    </div>
+    <form action="#" className="myinfo" onSubmit={handleSubmit}>
+      <h2 id="Modifierinfo">Modifier les infos</h2>
+
+      <div className="part">
+        <div className="input-fieldModifier">
+          <input
+            type="text"
+            name="nom"
+            placeholder="Nom du parc"
+            value={formData.nom}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="input-fieldModifier">
+          <input
+            type="text"
+            name="description"
+            placeholder="Description du parc"
+            value={formData.description}
+            onChange={handleChange}
+            required
+          />
+        </div>
+      </div>
+      <div className="BoutonsModifier">
+        <button type="submit" className="buttonModif">
+          Enregistrer les modifications
+        </button>
+      </div>
+      <p id="ErrorMessage">{message}</p>
+    </form>
   );
 }
 

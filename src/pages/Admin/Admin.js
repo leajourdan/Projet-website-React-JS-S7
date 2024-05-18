@@ -3,21 +3,22 @@ import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 import NavLink from "../../components/NavLink/NavLink";
 import AjouterTarif from "../../components/Ajouter Tarif/AjouterTarif";
+import InfosParc from "../../components/InfosParcAdmin/InfosParc";
 
 function Admin({ setPage }) {
   const [users, setUsers] = useState({});
   const [attractions, setAttractions] = useState([]);
-  const [tarif, setTarif] = useState([]); 
+  const [tarif, setTarif] = useState([]);
   const userToken = localStorage.getItem("usertoken");
 
   const handleAttractionClick = (attractionId) => {
     localStorage.setItem("attractionId", attractionId);
     setPage("ModifierAttraction");
   };
-    const handleTarifClick = (TarifId) => {
-      localStorage.setItem("TarifId", TarifId);
-      setPage("ModifierTarif");
-    }; // Changer la page vers ModifierTarif
+  const handleTarifClick = (TarifId) => {
+    localStorage.setItem("TarifId", TarifId);
+    setPage("ModifierTarif");
+  }; // Changer la page vers ModifierTarif
   useEffect(() => {
     displayAttractions(userToken);
     displayUsers(userToken);
@@ -101,7 +102,6 @@ function Admin({ setPage }) {
     xhr.send();
     // Ici, tu peux ajouter la logique pour promouvoir l'utilisateur
   };
-
 
   const displayAttractions = (userToken) => {
     let requete = new XMLHttpRequest();
@@ -246,6 +246,7 @@ function Admin({ setPage }) {
       </div>
       <div id="InfosParc">
         <h2>Informations sur le parc</h2>
+        <InfosParc />
       </div>
     </div>
   );
