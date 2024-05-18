@@ -43,13 +43,19 @@
   content: "";
   width: 100%;
   height: 100%;
-  background-color: rgb(237, 134, 223);
+  background-color: black; /*rgb(237, 134, 223);*/
 }
 
 .HeaderAdmin {
   border-bottom: solid 1px white;
 }
 
+.HeaderAdmin h1 {
+  color: white;
+}
+.HeaderAdmin a{
+  color: white;
+}
 .adm {
   justify-content: space-between;
   margin-top: 2%;

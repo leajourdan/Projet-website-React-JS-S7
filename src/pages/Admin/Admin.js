@@ -147,6 +147,7 @@ function Admin({ setPage }) {
         <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
           <a href="#AjouterAttraction"> Gestion des attractions</a>
+          <a href="tarif"> Tarifs</a>
           <a href="#ListeUsers"> Gestion des utilisateurs</a>
           <a href="#InfosParc">Informations sur le parc</a>
         </div>
