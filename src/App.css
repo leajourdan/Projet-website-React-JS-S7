@@ -3,7 +3,6 @@ body {
   margin: 0;
   padding: 0;
   height: 100vh;
-  background: rgb(199, 156, 240);
   overflow-x: hidden; /* bloque le scroll sur x */
   overflow-y: scroll; /* autorise le scroll sur y*/
   top: 0;

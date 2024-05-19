@@ -18,7 +18,7 @@ function NavBar({ setPage }) {
       />
       <NavLink
         className="link"
-        lien="Parcours"
+        lien=""
         texte={<button>Parcours</button>}
         setPage={setPage}
       />

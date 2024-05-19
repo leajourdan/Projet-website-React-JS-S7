@@ -3,9 +3,7 @@
 .input-field input::placeholder {
   color: #020202;
 }
-/*body {
-  
-}*/
+
 
 .form {
   display: flex;

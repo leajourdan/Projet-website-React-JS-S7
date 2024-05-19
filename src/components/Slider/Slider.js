@@ -7,11 +7,11 @@ function Slider() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCount((prevCount) => (prevCount % 4) + 1); // Increment count cyclically from 1 to 4
-    }, 3000); // Change slide every 3 seconds
+      setCount((prevCount) => (prevCount % 4) + 1); // Incremente le count de 1 à 4
+    }, 3000); // Change de slide toutes les 3 secondes
 
-    return () => clearInterval(interval); // Cleanup the interval on component unmount
-  }, []); // Empty dependency array to run effect only once
+    return () => clearInterval(interval); // Clean de l'intervalle 
+  }, []); // crochets vide pour run le useEffect 1 seule fois
 
   return (
     <div className="sliderdiv">
@@ -61,7 +61,7 @@ function Slider() {
           <Slide
             className="slide"
             lienImage="./Images/Parcours.jpg"
-            nom="Personalisez votre parcours"
+            nom="Personnaliser son parcours"
             lienPage="https://www.youtube.com"
           />
           <Slide

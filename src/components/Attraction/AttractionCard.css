@@ -43,11 +43,16 @@
 }
 .Detail .content .warning {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  background-color: #8280ec;
+  
+  border-radius: 8px;
+  
 }
 .warning > div {
   display: flex;
   align-items: center;
+  margin-left: 35px;
 }
 .warning img {
   height: 50px;
@@ -62,7 +67,7 @@
 }
 .description p {
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: last baseline;
 }
 .commentaireSection {
@@ -111,12 +116,7 @@
   background: rgba(221, 101, 191, 0.15);
 }
 
-/*.input-field input:focus ~ label,
-.input-field input:valid ~ label {
-  font-size: 0.8rem;
-  top: 10px;
-  transform: translateY(-120%);
-}*/
+
 
 .card_data {
   width: 280px;

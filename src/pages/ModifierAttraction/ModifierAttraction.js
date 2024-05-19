@@ -118,29 +118,6 @@ function ModifierAttraction({ setPage }) {
     xhr.send();
   };
 
-  const deleteComment = () => {
-    const userToken = localStorage.getItem("usertoken");
-
-    var xhr = new XMLHttpRequest();
-    xhr.onreadystatechange = function () {
-      if (this.readyState === 4) {
-        if (this.status === 200) {
-          console.log("Commentaire supprimé");
-          setMessage("Commentaire supprimé");
-        } else {
-          console.error("Failed to delete comment. Status: ", xhr.status);
-        }
-      }
-    };
-
-    xhr.open("DELETE", "https://api.cogform.fr/commentaire/" + commentaireId);
-    xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-    xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.setRequestHeader("Authorization", "Bearer " + userToken);
-
-    xhr.send();
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({

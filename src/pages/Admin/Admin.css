@@ -4,6 +4,7 @@
   color: #ffffff;
 }
 
+/* ========================== NavBar de la page Amin ===========================*/
 .navbarAdmin {
   display: flex;
   justify-content: space-evenly;
@@ -30,32 +31,34 @@
   background-color: transparent;
   text-decoration: none;
 }
-
+/*==========================Page Admin=============================*/
 .page-admin {
-  /*align-items: center;
-  justify-content: center;*/
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  margin: auto; /* Centre automatiquement l'élément */
 
   content: "";
   width: 100%;
   height: 100%;
-  background-color: black; /*rgb(237, 134, 223);*/
+  background-color: black;
+  position: absolute;
 }
 
+h1 {
+  margin-top: 0;
+}
 
 .adm {
   justify-content: space-between;
-  margin-top: 2%;
+  margin-top: 0;
   display: flex;
   background: url("/public/Images/AjouterAttraction3.jpg"), #000;
   background-position: center;
   background-size: cover;
 }
 
+/*============================Liste Attractions==========================*/
 .ListeAttractionAdmin {
   width: 50%;
   border: 1px solid rgba(255, 255, 255, 0.5);
@@ -77,6 +80,8 @@
 .Attraction button {
   margin-bottom: 5%;
 }
+
+/*===============================Liste Users =========================*/
 #ListeUsers {
   margin: 20px 0;
 }
@@ -84,7 +89,7 @@
 #ListeUsers h2 {
   margin-bottom: 20px;
   font-size: 24px;
-  color: #007bff; /* Couleur bleue Disney */
+  color: #ffffff;
 }
 
 #ListUsers ul {
@@ -96,11 +101,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #f9f9f9; /* Fond gris clair */
+  background-color: #f9f9f9;
   border-radius: 8px;
   padding: 15px;
   margin-bottom: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 #ListUsers span {
@@ -109,8 +114,8 @@
 }
 
 #ListUsers span img {
-  width: 20px; /* Largeur fixe de l'image */
-  height: auto; /* Hauteur automatique pour éviter la déformation */
+  width: 20px;
+  height: auto;
   margin-left: 5px;
 }
 
@@ -123,18 +128,18 @@
 }
 
 #Suppr:hover {
-  background-color: #c82333; /* Rouge foncé au survol */
+  background-color: #c82333;
 }
 
 #Promote:hover {
   background-color: violet;
 }
 #ListUsers button + button {
-  margin-left: 10px; /* Marge entre les boutons */
+  margin-left: 10px;
 }
 
 #Suppr {
-  background-color: #dc3545; /* Rouge */
+  background-color: #dc3545;
 }
 
 #Promote {
@@ -143,9 +148,11 @@
 #bouton_users {
   justify-content: flex-end;
 }
+
+/*========================Tarifs======================*/
 .tarif {
   justify-content: space-between;
-  margin-top: 2%;
+  margin-top: 0;
   display: flex;
   background: url("/public/Images/Billets.jpg"), #000;
   background-position: center;
@@ -163,5 +170,3 @@
   margin-bottom: 20px;
   text-align: center;
 }
-
-

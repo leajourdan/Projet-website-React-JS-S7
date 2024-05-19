@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "./Button.css";
 
 function Button(props) {
-  const [active, setActive] = useState(false); // État local pour gérer l'activation du bouton
+  const [active, setActive] = useState(false);
 
   // Fonction pour gérer le clic sur le bouton
   const handleClick = () => {

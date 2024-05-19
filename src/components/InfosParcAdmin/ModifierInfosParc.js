@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./ModifierInfosParc.css";
 
-function ModifierInfosParc(props) {
+function ModifierInfosParc({ setPage }) {
   const [formData, setFormData] = useState({
     nom: "",
     description: "",
@@ -63,6 +63,7 @@ function ModifierInfosParc(props) {
     };
     xhr.send(data);
   };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -84,43 +85,45 @@ function ModifierInfosParc(props) {
         <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
           <a href="#AjouterAttraction"> Gestion des attractions</a>
-          <a href="tarif"> Tarifs</a>
+          <a href="#AjouterTarif"> Tarifs</a>
           <a href="#ListeUsers"> Gestion des utilisateurs</a>
-          <a href="#InfosParc">Informations sur le parc</a>
+          <a href="#ModifierInfosParc">Informations sur le parc</a>
+          <a onClick={() => setPage("home")}> Accueil</a>
         </div>
       </div>
       <div id="ModifierInfosParc">
-        <div id="forminfosparc">
+        <div className="wrapperModifier">
           <form action="#" className="myinfo" onSubmit={handleSubmit}>
             <h2 id="Modifierinfo">Modifier les information sur le parc</h2>
 
-           
-              <div className="input-fieldModifierParc">
-                <input
-                  type="text"
-                  name="nom"
-                  placeholder="Nom du parc"
-                  value={formData.nom}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              <div className="input-fieldModifierParc">
-                <input
-                  type="text"
-                  name="description"
-                  placeholder="Description du parc"
-                  value={formData.description}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-            
-            <div className="BoutonsModifierParc">
-              <button type="submit" className="buttonModif">
-                Enregistrer les modifications
-              </button>
+            <div className="input-fieldModifier">
+              <label htmlFor="nom">Nom du parc</label>
+
+              <input
+                type="text"
+                name="nom"
+                placeholder="Nom du parc"
+                value={formData.nom}
+                onChange={handleChange}
+                required
+              />
             </div>
+            <div className="input-fieldModifier">
+              <label htmlFor="description">Description</label>
+
+              <textarea
+                name="description"
+                placeholder="Description du parc"
+                value={formData.description}
+                onChange={handleChange}
+                required
+                rows="20"
+              />
+            </div>
+
+            <button type="submit" className="ModifInfo">
+              Enregistrer les modifications
+            </button>
             <p id="ErrorMessage">{message}</p>
           </form>
         </div>
