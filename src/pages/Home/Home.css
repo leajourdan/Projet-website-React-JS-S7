@@ -2,7 +2,7 @@
   background-image: url("/public/Images/Fond.jpg");
   background-size: cover;
 }
-.Home .Texte {
+.Texte {
   margin: 0;
   padding: 0px 20px 0px 20px;
   justify-content: flex-start;

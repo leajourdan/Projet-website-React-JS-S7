@@ -61,7 +61,7 @@ function Slider() {
           <Slide
             className="slide"
             lienImage="./Images/Parcours.jpg"
-            nom="Personalisez votre parcours"
+            nom="Personnaliser son parcours"
             lienPage="https://www.youtube.com"
           />
           <Slide

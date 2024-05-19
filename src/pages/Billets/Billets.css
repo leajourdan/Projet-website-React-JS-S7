@@ -1,22 +1,24 @@
 /* Styles généraux */
 .billets {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: #333;
   margin: 0;
-  padding: 0;
+ 
   display: flex;
   flex-direction: column;
   align-items: center;
-    padding: 40px 20px;
+  padding: 60px 20px;
   text-align: center;
-  max-width: 1200px;
+width: 100%;
   margin: auto;
+  background: url("/public/Images/Billets.jpg"), #000;
+  background-position: center;
+  background-size: cover;
+  height: 900px;
 }
 
-
-
 h2 {
-  font-family: 'Pacifico', cursive;
+  font-family: "Pacifico", cursive;
   font-size: 2.5em;
   color: #34495e;
   margin-bottom: 20px;

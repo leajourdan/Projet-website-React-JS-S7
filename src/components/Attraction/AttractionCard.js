@@ -85,6 +85,7 @@ function AttractionCard(props) {
               <p>{props.description} </p>
               <p className="creation">Date de création: {props.creation}</p>
             </div>
+            <hr></hr>
             <h4>Commentaires</h4>
             <p id="ErrorMessage"></p>
 

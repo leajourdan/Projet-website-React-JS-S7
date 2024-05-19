@@ -13,3 +13,10 @@ h1 a {
 .hautHeader {
   display: flex;
 }
+.App {
+  background-image: url("/public/Images/HeaderBanner.png");
+  background-position: center;
+  background-size: cover;
+  border-bottom: solid 2px black;
+}
+

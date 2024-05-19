@@ -2,6 +2,7 @@
   background: url("/public/Images/ModifierInfosParc.jpg"), #000;
   background-position: center;
   background-size: cover;
+  margin-top: 0;
 }
 
 #ModifierInfosParc {
@@ -41,23 +42,13 @@
 }
 .HeaderAdmin a {
   color: white;
+  font-size: 22px;
+  backdrop-filter: blur(8px);
+  border-radius: 40px;
 }
 
-.input-fieldModifierParc {
-  position: relative;
-  border-bottom: 2px solid #ccc;
-  width: 70%;
-  justify-content: center;
-}
+.HeaderAdmin Navlink
 
-
-
-.input-fieldModifierParc input {
-  width: 50%;
-  height: 40px;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  color: #fff;
+.ModifInfo{
+  margin-top: 15px;
 }

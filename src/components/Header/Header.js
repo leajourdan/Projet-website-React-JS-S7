@@ -68,7 +68,6 @@ function Header({ setPage }) {
         />
       </div>
       <NavBar setPage={setPage} />
-      <hr />
     </div>
   );
 }

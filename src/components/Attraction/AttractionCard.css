@@ -43,11 +43,16 @@
 }
 .Detail .content .warning {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  background-color: #8280ec;
+  
+  border-radius: 8px;
+  
 }
 .warning > div {
   display: flex;
   align-items: center;
+  margin-left: 35px;
 }
 .warning img {
   height: 50px;
@@ -62,7 +67,7 @@
 }
 .description p {
   display: flex;
-  justify-content: space-around;
+  justify-content: flex-start;
   align-items: last baseline;
 }
 .commentaireSection {

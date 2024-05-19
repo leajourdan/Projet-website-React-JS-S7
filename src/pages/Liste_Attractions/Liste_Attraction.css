@@ -1,18 +1,20 @@
 .containerAttraction {
   padding: 50px 0px 0px;
   margin: 0px 0px 50px;
-  background: rgb(199, 156, 240);
+ background-color: #ffffff;
 }
 .card {
   margin: 0px;
   padding: 0px;
-  background: rgb(199, 156, 240);
+  padding-left: 0;
+  background: #004AAD;
 }
 .container {
-  padding: 0px 0px 40px 0px;
-  margin: 0px 25px;
-  background: rgb(199, 156, 240);
+  padding: 15px 15px 40px 15px;
+  margin: 15px 25px;
+  background:#004AAD;
   display: flex;
+  border-radius: 8px;
 }
 
 .comm{

@@ -1,11 +1,13 @@
 import "./Home.css";
 import Slider from "../../components/Slider/Slider";
-import ModifierInfosParc from "../../components/InfosParcAdmin/ModifierInfosParc";
+import InfoParc from "../../components/InfosParcUser/InfoParc";
 function Home({ setpage }) {
   return (
     <div className="Home">
       <Slider />
       <div className="Texte">
+        <InfoParc />
+
         <h2> Histoire du parc</h2>
         <p>
           Le 12 avril 1992 marquait l’ouverture historique de Disneyland Paris,
@@ -22,7 +24,6 @@ function Home({ setpage }) {
         </p>
         <h2> Plan du parc</h2>
         <img src="./Images/Parc.webp" alt="Plan du parc" />
-        <ModifierInfosParc />
       </div>
     </div>
   );

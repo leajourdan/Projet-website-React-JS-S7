@@ -144,7 +144,6 @@ function Admin({ setPage }) {
   };
   return (
     <div className="page-admin">
-      
 
       <ModifierInfosParc/>
 
