@@ -24,7 +24,7 @@
   display: none;
 }
 
-/*css for manual slide nav*/
+/*css pour navigation manuelle*/
 
 .navigation-manual {
   position: absolute;
@@ -66,7 +66,7 @@
   margin-left: -60%;
 }
 
-/* css for automatic navigation*/
+/* css pour navigation automatique*/
 
 .navigation-auto {
   position: absolute;

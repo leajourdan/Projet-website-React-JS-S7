@@ -7,7 +7,7 @@ function Slide(props) {
 
 	return (
 		<div
-			className={props?.className}
+			className={props?.className} //Pour afficher le bouton en hover sur chaque slide
 			onMouseOver={() => setShowButton(true)}
 			onMouseOut={() => setShowButton(false)}
 		>

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./ModifierInfosParc.css";
-import NavLink from "../NavLink/NavLink";
 
-function ModifierInfosParc({setPage}) {
+function ModifierInfosParc({ setPage }) {
   const [formData, setFormData] = useState({
     nom: "",
     description: "",
@@ -64,6 +63,7 @@ function ModifierInfosParc({setPage}) {
     };
     xhr.send(data);
   };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -88,7 +88,7 @@ function ModifierInfosParc({setPage}) {
           <a href="#AjouterTarif"> Tarifs</a>
           <a href="#ListeUsers"> Gestion des utilisateurs</a>
           <a href="#ModifierInfosParc">Informations sur le parc</a>
-          <a onClick={(e) => (setPage = setPage("home"))}> Accueil</a>
+          <a onClick={() => setPage("home")}> Accueil</a>
         </div>
       </div>
       <div id="ModifierInfosParc">
@@ -97,6 +97,8 @@ function ModifierInfosParc({setPage}) {
             <h2 id="Modifierinfo">Modifier les information sur le parc</h2>
 
             <div className="input-fieldModifier">
+              <label htmlFor="nom">Nom du parc</label>
+
               <input
                 type="text"
                 name="nom"
@@ -107,13 +109,15 @@ function ModifierInfosParc({setPage}) {
               />
             </div>
             <div className="input-fieldModifier">
-              <input
-                type="text"
+              <label htmlFor="description">Description</label>
+
+              <textarea
                 name="description"
                 placeholder="Description du parc"
                 value={formData.description}
                 onChange={handleChange}
                 required
+                rows="20"
               />
             </div>
 

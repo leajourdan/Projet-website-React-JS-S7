@@ -3,7 +3,6 @@ import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 import NavLink from "../../components/NavLink/NavLink";
 import AjouterTarif from "../../components/Ajouter Tarif/AjouterTarif";
-import InfosParc from "../../components/InfosParcAdmin/ModifierInfosParc";
 import ModifierInfosParc from "../../components/InfosParcAdmin/ModifierInfosParc";
 
 function Admin({ setPage }) {
@@ -61,7 +60,6 @@ function Admin({ setPage }) {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
           console.log("Supprimer l'utilisateur avec l'ID :", userId);
-          // Ici, tu peux effectuer d'autres actions après la suppression de l'utilisateur
         } else {
           console.error("Error deleting user:", xhr.status);
         }
@@ -73,7 +71,6 @@ function Admin({ setPage }) {
     xhr.setRequestHeader("Authorization", "Bearer " + userToken);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.send();
-    // Ici, tu peux ajouter la logique pour supprimer l'utilisateur
   };
 
   const handlePromoteToAdmin = (userId) => {
@@ -89,7 +86,6 @@ function Admin({ setPage }) {
             userId,
             "en tant qu'administrateur"
           );
-          // Ici, tu peux effectuer d'autres actions après la promotion de l'utilisateur en administrateur
         } else {
           console.error("Error promoting user to admin:", xhr.status);
         }
@@ -101,7 +97,6 @@ function Admin({ setPage }) {
     xhr.setRequestHeader("Authorization", "Bearer " + userToken);
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.send();
-    // Ici, tu peux ajouter la logique pour promouvoir l'utilisateur
   };
 
   const displayAttractions = (userToken) => {
@@ -144,8 +139,7 @@ function Admin({ setPage }) {
   };
   return (
     <div className="page-admin">
-
-      <ModifierInfosParc/>
+      <ModifierInfosParc />
 
       <div className="adm">
         <div className="AjouterAttraction">
@@ -210,7 +204,7 @@ function Admin({ setPage }) {
         <button>Liste des utilisateurs</button>
         <div id="ListUsers">
           <ul>
-            {/* Utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
+            {/*On utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
             {Object.keys(users).map((userId) => (
               <li key={userId}>
                 <span>
@@ -233,7 +227,6 @@ function Admin({ setPage }) {
                   <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
                     Supprimer
                   </button>
-                  {/* Utilise une condition ternaire pour afficher le bouton Promouvoir en admin uniquement si la propriété admin du utilisateur est "false" */}
                 </div>
               </li>
             ))}

@@ -116,12 +116,7 @@
   background: rgba(221, 101, 191, 0.15);
 }
 
-/*.input-field input:focus ~ label,
-.input-field input:valid ~ label {
-  font-size: 0.8rem;
-  top: 10px;
-  transform: translateY(-120%);
-}*/
+
 
 .card_data {
   width: 280px;

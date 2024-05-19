@@ -45,7 +45,7 @@ function Liste_Attraction({ setPage }) {
         if (this.status === 200) {
           console.log("Commentaire supprimé");
           setMessage("Commentaire supprimé");
-          displayAttractions(); // Refresh attractions to update comments
+          displayAttractions(); // Refresh attractions pour update les comments
         } else {
           console.error("Failed to delete comment. Status: ", xhr.status);
         }

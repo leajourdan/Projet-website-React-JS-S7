@@ -52,3 +52,12 @@
 .ModifInfo{
   margin-top: 15px;
 }
+textarea{
+  background-color: transparent;
+  color:white;
+  width: 80%;
+
+}
+.input-fieldModifier{
+  align-items: center;
+}

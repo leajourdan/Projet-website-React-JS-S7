@@ -37,11 +37,9 @@ function Form(props) {
       fetchUserInfo(token);
       const status= response.admin;
       localStorage.setItem("isAdmin", status);
-      // Redirect or update UI to indicate successful login
     } else {
       document.getElementById("ErrorMessage").innerText =
         "Les identifiants renseignés sont erronés !";
-      // Display error message to the user
     }
   };
 
@@ -68,11 +66,9 @@ function Form(props) {
         props.setPage("home");
         console.log("Utilisateur connecté en tant que: "+userInfo.pseudo)
       }
-      // Handle user info, e.g., redirect to appropriate page based on admin status
     } else {
       console.error("Statut de réponse:", request.status);
       console.error("Réponse:", request.responseText);
-      // Handle error response from the server
     }
   };
 
