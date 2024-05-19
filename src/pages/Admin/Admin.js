@@ -152,6 +152,12 @@ function Admin({ setPage }) {
           <a href="#InfosParc">Informations sur le parc</a>
         </div>
       </div>
+      <div id="InfosParc">
+        <h2>Informations sur le parc</h2>
+        <div id="forminfosparc">
+          <InfosParc />
+        </div>
+      </div>
       <div className="adm">
         <div className="AjouterAttraction">
           <AjouterAttraction />
@@ -244,10 +250,6 @@ function Admin({ setPage }) {
             ))}
           </ul>
         </div>
-      </div>
-      <div id="InfosParc">
-        <h2>Informations sur le parc</h2>
-        <InfosParc />
       </div>
     </div>
   );
