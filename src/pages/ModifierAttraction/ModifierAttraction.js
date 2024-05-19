@@ -161,10 +161,8 @@ function ModifierAttraction({ setPage }) {
   return (
     <div className="FormModifier">
       <div className="wrapperModifier">
-        <button
-          className="bouton_retour"
-          onClick={(e) => setPage("admin")}
-        >
+        <button className="bouton_retour" onClick={(e) => setPage("admin")}>
+          <img src="/Images/back.png" alt="back" />
           Retour
         </button>
         <form action="#" className="myattraction" onSubmit={handleSubmit}>
@@ -172,7 +170,7 @@ function ModifierAttraction({ setPage }) {
 
           <div className="part">
             <div className="input-fieldModifier">
-              <label for="nom">Nom de l'attraction</label>
+              <label htmlFor="nom">Nom de l'attraction</label>
               <input
                 type="text"
                 name="nom"
@@ -182,7 +180,7 @@ function ModifierAttraction({ setPage }) {
               />
             </div>
             <div className="input-fieldModifier">
-              <label for="description">Description</label>
+              <label htmlFor="description">Description</label>
               <input
                 type="text"
                 name="description"
@@ -192,7 +190,7 @@ function ModifierAttraction({ setPage }) {
               />
             </div>
             <div className="input-fieldModifier">
-              <label for="duree">Durée en minutes</label>
+              <label htmlFor="duree">Durée en minutes</label>
 
               <input
                 type="number"
@@ -205,7 +203,7 @@ function ModifierAttraction({ setPage }) {
           </div>
           <div className="part">
             <div className="input-fieldModifier">
-              <label for="age_minimum">Âge minimum</label>
+              <label htmlFor="age_minimum">Âge minimum</label>
 
               <input
                 type="number"
@@ -215,7 +213,7 @@ function ModifierAttraction({ setPage }) {
               />
             </div>
             <div className="input-fieldModifier">
-              <label for="image">Lien de l'image</label>
+              <label htmlFor="image">Lien de l'image</label>
 
               <input
                 type="url"
@@ -240,43 +238,6 @@ function ModifierAttraction({ setPage }) {
           <p id="ErrorMessage">{message}</p>
         </form>
       </div>
-
-      <div className="wrapperModifier"></div>
-      <form action="#" className="myComments" >
-        <h2 id="DeleteComments">Liste des commentaire</h2>
-
-        <div className="part">
-                <ul>
-                  {formData.commentaires.map((e, index) =>{
-                    commentaireId= e.id;
-                    return (
-                      <li key={index}>
-                        <div className="input-fieldModifier">
-                          <div>
-                            {" "}
-                            {e.user_id} a écrit: {e.commentaire}
-                          </div>{" "}
-                          <span></span> <div>- Note: {e.note}/5 </div> <br></br>
-                        </div>
-                        <div className="BoutonsModifier">
-                          <button
-                            type="button"
-                            className="buttonSupp"
-                            onClick={deleteComment}
-                          >
-                            Supprimer
-                          </button>
-                        </div>
-                        <p id="ErrorMessage">{message}</p>
-                      </li>
-                    );})}
-                </ul>
-              
-            
-        </div>
-
-        
-      </form>
     </div>
   );
 }

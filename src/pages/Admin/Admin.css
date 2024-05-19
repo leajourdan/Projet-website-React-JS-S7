@@ -46,16 +46,7 @@
   background-color: black; /*rgb(237, 134, 223);*/
 }
 
-.HeaderAdmin {
-  border-bottom: solid 1px white;
-}
 
-.HeaderAdmin h1 {
-  color: white;
-}
-.HeaderAdmin a{
-  color: white;
-}
 .adm {
   justify-content: space-between;
   margin-top: 2%;
@@ -173,29 +164,4 @@
   text-align: center;
 }
 
-#InfosParc {
-  justify-content: space-between;
-  margin-top: 2%;
-  display: flex;
-  background: url("https://media.istockphoto.com/id/625812814/fr/photo/conte-de-f%C3%A9es-%C3%A0-lint%C3%A9rieur-des-balons.jpg?s=612x612&w=0&k=20&c=MMG2lB8ny4XGn1xg4_xKGA3r_56E8M6-j9XV03eAs9w="),
-    #000;
-  background-position: center;
-  background-size: cover; /* Cover the entire element */
-  color: black; /* Set text color to black */
-}
 
-#forminfosparc {
-  width: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 8px;
-  margin-left: 10%;
-  margin-right: 5%;
-  backdrop-filter: blur(5px);
-  margin-top: 20px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-#forminfosparc .h2 {
-  color: black; /* Ensure text inside this element is black */
-}

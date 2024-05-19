@@ -1,0 +1,63 @@
+#HeaderInfos {
+  background: url("/public/Images/ModifierInfosParc.jpg"), #000;
+  background-position: center;
+  background-size: cover;
+}
+
+#ModifierInfosParc {
+  justify-content: center;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  color: black;
+  height: 800px;
+}
+
+#forminfosparc {
+  width: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  margin-left: 10%;
+  margin-right: 5%;
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+
+#forminfosparc .h2 {
+  color: black; /* Ensure text inside this element is black */
+}
+
+.HeaderAdmin {
+  border-bottom: solid 1px white;
+  background-color: transparent;
+}
+
+.HeaderAdmin h1 {
+  color: white;
+}
+.HeaderAdmin a {
+  color: white;
+}
+
+.input-fieldModifierParc {
+  position: relative;
+  border-bottom: 2px solid #ccc;
+  width: 70%;
+  justify-content: center;
+}
+
+
+
+.input-fieldModifierParc input {
+  width: 50%;
+  height: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #fff;
+}

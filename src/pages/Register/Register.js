@@ -32,9 +32,10 @@ function Register(props) {
         <div className="wrapperRegister">
           <button
             className="bouton_retour"
-            onClick={(e) => props.setPage("home")}
+            onClick={(e) => props.setPage("form")}
           >
-            Retour à l'accueil
+            <img src="/Images/back.png" alt="back" />
+            Retour
           </button>
           <form action="#" id="myform">
             <h2>S'inscrire</h2>

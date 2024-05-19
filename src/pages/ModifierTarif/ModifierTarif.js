@@ -130,10 +130,8 @@ function ModifierTarif({ setPage }) {
   return (
     <div className="FormModifier">
       <div className="wrapperModifier">
-        <button
-          className="bouton_retour"
-          onClick={(e) => setPage("admin")}
-        >
+        <button className="bouton_retour" onClick={(e) => setPage("admin")}>
+          <img src="/Images/back.png" alt="back" />
           Retour
         </button>
         <form action="#" className="mytarif" onSubmit={handleSubmit}>
@@ -141,30 +139,33 @@ function ModifierTarif({ setPage }) {
 
           <div className="part">
             <div className="input-fieldModifier">
+              <label htmlFor="nom">Nom du tarif</label>
+
               <input
                 type="text"
                 name="nom"
-                placeholder="Nom du tarif"
                 value={formData.nom}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="input-fieldModifier">
+              <label htmlFor="prix">Prix en euros</label>
+
               <input
                 type="number"
                 name="prix"
-                placeholder="Prix en euros"
                 value={formData.prix}
                 onChange={handleChange}
                 required
               />
             </div>
             <div className="input-fieldModifier">
+              <label htmlFor="description">Description</label>
+
               <input
                 type="text"
                 name="description"
-                placeholder="Description"
                 value={formData.description}
                 onChange={handleChange}
                 required

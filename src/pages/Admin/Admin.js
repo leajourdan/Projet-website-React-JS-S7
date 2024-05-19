@@ -3,7 +3,8 @@ import "./Admin.css";
 import AjouterAttraction from "../../components/AjouterAttraction/AjouterAttraction";
 import NavLink from "../../components/NavLink/NavLink";
 import AjouterTarif from "../../components/Ajouter Tarif/AjouterTarif";
-import InfosParc from "../../components/InfosParcAdmin/InfosParc";
+import InfosParc from "../../components/InfosParcAdmin/ModifierInfosParc";
+import ModifierInfosParc from "../../components/InfosParcAdmin/ModifierInfosParc";
 
 function Admin({ setPage }) {
   const [users, setUsers] = useState({});
@@ -143,21 +144,10 @@ function Admin({ setPage }) {
   };
   return (
     <div className="page-admin">
-      <div className="HeaderAdmin">
-        <h1>Page Administrateur</h1>
-        <div className="navbarAdmin">
-          <a href="#AjouterAttraction"> Gestion des attractions</a>
-          <a href="tarif"> Tarifs</a>
-          <a href="#ListeUsers"> Gestion des utilisateurs</a>
-          <a href="#InfosParc">Informations sur le parc</a>
-        </div>
-      </div>
-      <div id="InfosParc">
-        <h2>Informations sur le parc</h2>
-        <div id="forminfosparc">
-          <InfosParc />
-        </div>
-      </div>
+      
+
+      <ModifierInfosParc/>
+
       <div className="adm">
         <div className="AjouterAttraction">
           <AjouterAttraction />
