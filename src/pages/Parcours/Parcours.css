@@ -1,0 +1,114 @@
+/* Styles généraux */
+.parcours_container {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1 {
+  font-family: "Pacifico", cursive;
+  font-size: 2.5em;
+  color: #34495e;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Container des attractions */
+.parcours_attractions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* Cartes d'attraction */
+.parcours_attraction {
+  background: linear-gradient(145deg, #e0eafc, #f0e6ff);
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parcours_attraction:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.parcours_attraction span {
+  margin: 0;
+  font-size: 1.8em;
+  color: #34495e;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.parcours_attraction input[type="number"] {
+  font-size: 1.5em;
+  color: #e74c3c;
+  margin: 10px 0;
+}
+
+.parcours_attraction p {
+  margin: 10px 0;
+  color: #555;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+/* Boutons */
+.parcours_buttons {
+  margin-top: 20px;
+}
+
+.parcours_buttons button {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s;
+}
+
+.parcours_buttons button:hover {
+  background-color: #2980b9;
+}
+
+.parcours_error_message {
+  color: red;
+  margin-top: 10px;
+}
+.parcours_summary {
+  margin-top: 40px;
+  border-top: 2px solid #ccc;
+  padding-top: 20px;
+}
+
+.parcours_resume_heading {
+  font-size: 24px;
+  color: #333;
+}
+
+.parcours_resume_item {
+  margin-bottom: 10px;
+}
+
+.parcours_resume_value {
+  color: #666;
+}
