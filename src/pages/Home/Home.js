@@ -22,7 +22,7 @@ function Home({ setpage }) {
         </p>
         <h2> Plan du parc</h2>
         <img src="./Images/Parc.webp" alt="Plan du parc" />
-        <InfosParc/>
+        <InfosParc />
       </div>
     </div>
   );

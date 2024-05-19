@@ -77,9 +77,8 @@
   display: flex;
 }
 
-.Attraction button{
+.Attraction button {
   margin-bottom: 5%;
-
 }
 #ListeUsers {
   margin: 20px 0;
@@ -88,15 +87,13 @@
 #ListeUsers h2 {
   margin-bottom: 20px;
   font-size: 24px;
-  color: #007BFF; /* Couleur bleue Disney */
+  color: #007bff; /* Couleur bleue Disney */
 }
-
 
 #ListUsers ul {
   list-style-type: none;
   padding: 0;
 }
-
 
 #ListUsers li {
   display: flex;
@@ -120,7 +117,6 @@
   margin-left: 5px;
 }
 
-
 #ListUsers button {
   border: none;
   padding: 8px 15px;
@@ -133,21 +129,21 @@
   background-color: #c82333; /* Rouge foncé au survol */
 }
 
-#Promote:hover{
+#Promote:hover {
   background-color: violet;
 }
 #ListUsers button + button {
   margin-left: 10px; /* Marge entre les boutons */
 }
 
-#Suppr{
+#Suppr {
   background-color: #dc3545; /* Rouge */
 }
 
-#Promote{
+#Promote {
   background-color: blueviolet;
 }
-#bouton_users{
+#bouton_users {
   justify-content: flex-end;
 }
 .tarif {
@@ -169,4 +165,31 @@
   margin-top: 20px;
   margin-bottom: 20px;
   text-align: center;
+}
+
+#InfosParc {
+  justify-content: space-between;
+  margin-top: 2%;
+  display: flex;
+  background: url("https://media.istockphoto.com/id/625812814/fr/photo/conte-de-f%C3%A9es-%C3%A0-lint%C3%A9rieur-des-balons.jpg?s=612x612&w=0&k=20&c=MMG2lB8ny4XGn1xg4_xKGA3r_56E8M6-j9XV03eAs9w="),
+    #000;
+  background-position: center;
+  background-size: cover; /* Cover the entire element */
+  color: black; /* Set text color to black */
+}
+
+#forminfosparc {
+  width: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  margin-left: 10%;
+  margin-right: 5%;
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#forminfosparc .h2 {
+  color: black; /* Ensure text inside this element is black */
 }
