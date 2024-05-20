@@ -32,23 +32,20 @@ function Form(props) {
 
   const handleLoginResponse = (response) => {
     if (response.result) {
-      const token = response.token;
+      var token = response.token;
       localStorage.setItem("usertoken", token);
       console.log(token);
       fetchUserInfo(token);
-      const status= response.admin;
-      localStorage.setItem("isAdmin", status);
-      console.log(status);
-      const pseudo=response.pseudo;
-      localStorage.setItem("pseudo",pseudo);
-      console.log(pseudo);
+      // Redirect or update UI to indicate successful login
     } else {
       document.getElementById("ErrorMessage").innerText =
         "Les identifiants renseignés sont erronés !";
+      // Display error message to the user
     }
   };
 
   const fetchUserInfo = (token) => {
+    var token = localStorage.getItem("usertoken");
     const request = new XMLHttpRequest();
     request.onreadystatechange = function () {
       if (request.readyState === 4) {
@@ -63,24 +60,34 @@ function Form(props) {
   };
 
   const handleUserInfoResponse = (request) => {
+    var token = localStorage.getItem("usertoken");
     if (request.status === 200) {
-      const userInfo = JSON.parse(request.responseText);
-      const status = userInfo.admin;
-      localStorage.setItem("isAdmin", status);
-      console.log(status);
-      const pseudo = userInfo.pseudo;
-      localStorage.setItem("pseudo", pseudo);
-      console.log(pseudo);
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", "https://api.cogform.fr/parcours", true);
+      xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.setRequestHeader("Authorization", "Bearer " + token);
 
+      xhr.onreadystatechange = () => {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          localStorage.setItem("user_parcours", xhr.response);
+          console.log(localStorage.getItem("user_parcours"));
+        }
+      };
+      xhr.send();
+
+      var userInfo = JSON.parse(request.responseText);
       if (userInfo.admin == true) {
         props.setPage("admin");
       } else {
         props.setPage("home");
-        console.log("Utilisateur connecté en tant que: "+userInfo.pseudo)
+        console.log("Utilisateur connecté en tant que: " + userInfo.pseudo);
       }
+      // Handle user info, e.g., redirect to appropriate page based on admin status
     } else {
       console.error("Statut de réponse:", request.status);
       console.error("Réponse:", request.responseText);
+      // Handle error response from the server
     }
   };
   
@@ -90,7 +97,7 @@ function Form(props) {
       <div className="wrapper">
         <button
           className="bouton_retour"
-          onClick={(e) => props.setPage("home")}
+          onClick={(e) => props.setPage("form")}
         >
           <img src="/Images/back.png" alt="back" />
           Retour

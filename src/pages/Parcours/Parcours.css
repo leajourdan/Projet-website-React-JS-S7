@@ -116,6 +116,7 @@ h1 {
   display: flex;
   flex-direction: column;
   margin-top: 20px;
+  color: #333;
 }
 
 .parcours_resume_heading {
@@ -131,6 +132,12 @@ h1 {
   color: #666;
 }
 
-#message {
-  color: #ddd;
+.page_vide {
+  height: 800px;
+  background-image: url("/public/Images/degrade.jpg");
+  background-size: auto;
+  margin-top: 0px;
+  justify-content: center;
+  display: flex;
+  font-size: large;
 }

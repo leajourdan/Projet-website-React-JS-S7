@@ -10,6 +10,7 @@ import Admin from "./pages/Admin/Admin";
 import ModifierAttraction from "./pages/ModifierAttraction/ModifierAttraction";
 import ModifierTarif from "./pages/ModifierTarif/ModifierTarif";
 import Parcours from "./pages/Parcours/Parcours";
+import Footer from "./components/Footer/Footer";
 function App() {
   const [page, setPage] = useState("home");
 
@@ -32,6 +33,7 @@ function App() {
         {page === "ModifierTarif" && <ModifierTarif setPage={setPage} />}
         {page === "Parcours" && <Parcours setPage={setPage} />}
       </div>
+      <Footer setPage={setPage} />
     </div>
   );
 }
