@@ -200,8 +200,6 @@ function Admin({ setPage }) {
 
       <div id="ListeUsers">
         <h2>Gestion des utilisateurs</h2>
-
-        <button>Liste des utilisateurs</button>
         <div id="ListUsers">
           <ul>
             {/*On utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
@@ -209,7 +207,7 @@ function Admin({ setPage }) {
               <li key={userId}>
                 <span>
                   <img
-                    src="https://img.icons8.com/?size=40&id=33191&format=png"
+                    src="https://img.icons8.com/?size=30&id=102271&format=png"
                     alt="Mickey"
                     style={{ width: "20px", marginRight: "5px" }}
                   />

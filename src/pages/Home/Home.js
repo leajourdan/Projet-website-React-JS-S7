@@ -8,7 +8,6 @@ function Home({ setpage }) {
       <div className="Texte">
         <InfoParc />
         <p>
-          
           Disneyland Paris n'est pas seulement un parc d'attractions, mais une
           aventure immersive où chaque visiteur peut créer des souvenirs
           inoubliables. Que vous soyez un enfant ou un adulte, la magie Disney
