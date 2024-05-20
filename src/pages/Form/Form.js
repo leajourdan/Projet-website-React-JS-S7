@@ -37,6 +37,8 @@ function Form(props) {
       fetchUserInfo(token);
       const status= response.admin;
       localStorage.setItem("isAdmin", status);
+      const pseudo=response.pseudo;
+      localStorage.setItem("pseudo",pseudo);
     } else {
       document.getElementById("ErrorMessage").innerText =
         "Les identifiants renseignés sont erronés !";

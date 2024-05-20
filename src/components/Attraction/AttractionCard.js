@@ -8,13 +8,12 @@ function AttractionCard(props) {
 
   const userToken = localStorage.getItem("usertoken");
 
-
-
-
   const handleClick = () => {
     setVisible(!visible); // visible si visible==true
     console.log(visible);
   };
+
+  
 
   const postComment = (e) => {
     e.preventDefault(); // Empêcher le formulaire de soumettre de manière traditionnelle
@@ -24,18 +23,19 @@ function AttractionCard(props) {
       commentaire: comment,
       note: note,
     });
-    // Envoi de la requête POST 
+    // Envoi de la requête POST
     const xhr = new XMLHttpRequest();
     xhr.addEventListener("readystatechange", function (e) {
       if (this.readyState === 4) {
         //Si l'etat est à 4 (terminé)....
         console.log("Comment posted:", this.responseText);
-        if (xhr.status !== 200) {// ... et si elle n'aboutit pas:
+        if (xhr.status !== 200) {
+          // ... et si elle n'aboutit pas:
           document.getElementById("ErrorMessage").innerText =
             "Connectez-vous pour ajouter un commentaire";
         } else {
           props.updateAttractions();
-        } // Mise à jour de la liste des attractions 
+        } // Mise à jour de la liste des attractions
       }
     });
     xhr.open(

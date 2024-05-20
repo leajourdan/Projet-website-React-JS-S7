@@ -117,7 +117,7 @@ function ModifierInfosParc({ setPage }) {
                 value={formData.description}
                 onChange={handleChange}
                 required
-                rows="20"
+                rows="5"
               />
             </div>
 
