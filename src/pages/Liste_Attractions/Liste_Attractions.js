@@ -6,7 +6,7 @@ function Liste_Attraction({ setPage }) {
   const [attractions, setAttractions] = useState([]);
   const [message, setMessage] = useState("");
   const [isAdmin, setIsAdmin] = useState(false); // Etat pour vérifier si l'utilisateur est admin
-
+  const [pseudo, setPseudo] = useState("");
   const displayAttractions = () => {
     let requete = new XMLHttpRequest();
     requete.onreadystatechange = function () {
@@ -28,7 +28,8 @@ function Liste_Attraction({ setPage }) {
 
   useEffect(() => {
     displayAttractions();
-    checkIfAdmin(); // Vérifier si l'utilisateur est un admin
+    checkIfAdmin();
+    // Vérifier si l'utilisateur est un admin
   }, []);
 
   const checkIfAdmin = () => {
@@ -60,6 +61,25 @@ function Liste_Attraction({ setPage }) {
     xhr.send();
   };
 
+  const identifyUser = (userId) => {
+    let requete = new XMLHttpRequest();
+    requete.onreadystatechange = function () {
+      if (requete.readyState === 4) {
+        if (requete.status === 200) {
+          let Reponse = JSON.parse(requete.responseText);
+          setPseudo(Reponse.pseudo);
+        } else {
+          console.error("Error fetching pseudo:", requete.status);
+        }
+      }
+    };
+
+    requete.open("GET", "https://api.cogform.fr/users/" + userId);
+    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
+    requete.setRequestHeader("Content-Type", "application/json");
+    requete.send();
+  };
+
   return (
     <div className="containerAttraction">
       <ul>
@@ -76,30 +96,35 @@ function Liste_Attraction({ setPage }) {
               creation={attraction.date_creation}
               commentaires={
                 <ul>
-                  {attraction.commentaires.map((e, index) => (
-                    <li key={index}>
-                      <div className="comm">
-                        <div className="corpsComm">
-                          <div>
-                            {e.user_id} a écrit: {e.commentaire}
+                  {attraction.commentaires.map((e, index) => {
+                    /* useEffect(() => {
+                    identifyUser(e.user_id);
+                     }, []);*/
+                    return (
+                      <li key={index}>
+                        <div className="comm">
+                          <div className="corpsComm">
+                            <div>
+                              {pseudo} a écrit: {e.commentaire}
+                            </div>
+                            <span></span>
+                            <div>- Note: {e.note}/5 </div>
+                            <br></br>
                           </div>
-                          <span></span>
-                          <div>- Note: {e.note}/5 </div>
-                          <br></br>
+                          <div className="boutonSuppComm">
+                            {isAdmin && (
+                              <button
+                                className="buttonSupp"
+                                onClick={() => deleteComment(e.id)}
+                              >
+                                Supprimer
+                              </button>
+                            )}
+                          </div>
                         </div>
-                        <div className="boutonSuppComm">
-                          {isAdmin && (
-                            <button
-                              className="buttonSupp"
-                              onClick={() => deleteComment(e.id)}
-                            >
-                              Supprimer
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               }
               id={attraction.id}
