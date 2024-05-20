@@ -139,7 +139,7 @@ function Admin({ setPage }) {
   };
   return (
     <div className="page-admin">
-      <ModifierInfosParc />
+      <ModifierInfosParc setPage={setPage} />
 
       <div className="adm">
         <div className="AjouterAttraction">

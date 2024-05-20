@@ -9,8 +9,12 @@
   align-items: center;
   padding: 40px 20px;
   text-align: center;
-  max-width: 1200px;
+  width: 100%;
   margin: auto;
+  background-image: url("/public/Images/Parcours.jpg");
+  background-size: cover;
+  background-position: center;
+  height: 900px;
 }
 
 h1 {
@@ -95,9 +99,16 @@ h1 {
   margin-top: 10px;
 }
 .parcours_summary {
-  margin-top: 40px;
-  border-top: 2px solid #ccc;
-  padding-top: 20px;
+  background: linear-gradient(145deg, #e0eafc, #f0e6ff);
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
 }
 
 .parcours_resume_heading {

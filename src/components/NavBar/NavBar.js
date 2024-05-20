@@ -18,14 +18,20 @@ function NavBar({ setPage }) {
       />
       <NavLink
         className="link"
-        lien=""
+        lien="Parcours"
         texte={<button>Parcours</button>}
         setPage={setPage}
       />
       <NavLink
         className="link"
-        lien="admin"
-        texte={<button>Hébergements</button>}
+        lien="home"
+        texte={
+          <button>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D">
+              Hébergement
+            </a>
+          </button>
+        }
         setPage={setPage}
       />
     </div>
