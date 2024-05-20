@@ -34,11 +34,14 @@ function Form(props) {
     if (response.result) {
       const token = response.token;
       localStorage.setItem("usertoken", token);
+      console.log(token);
       fetchUserInfo(token);
       const status= response.admin;
       localStorage.setItem("isAdmin", status);
+      console.log(status);
       const pseudo=response.pseudo;
       localStorage.setItem("pseudo",pseudo);
+      console.log(pseudo);
     } else {
       document.getElementById("ErrorMessage").innerText =
         "Les identifiants renseignés sont erronés !";
@@ -62,6 +65,13 @@ function Form(props) {
   const handleUserInfoResponse = (request) => {
     if (request.status === 200) {
       const userInfo = JSON.parse(request.responseText);
+      const status = userInfo.admin;
+      localStorage.setItem("isAdmin", status);
+      console.log(status);
+      const pseudo = userInfo.pseudo;
+      localStorage.setItem("pseudo", pseudo);
+      console.log(pseudo);
+
       if (userInfo.admin == true) {
         props.setPage("admin");
       } else {
@@ -73,6 +83,7 @@ function Form(props) {
       console.error("Réponse:", request.responseText);
     }
   };
+  
 
   return (
     <div className="form">

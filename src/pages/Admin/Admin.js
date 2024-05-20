@@ -198,21 +198,23 @@ function Admin({ setPage }) {
         </div>
       </div>
 
-      <div id="ListeUsers">
+      <div className="ListeUsers">
         <h2>Gestion des utilisateurs</h2>
         <div id="ListUsers">
           <ul>
             {/*On utilise Object.keys() pour obtenir les clés de l'objet users, qui sont les identifiants des utilisateurs */}
             {Object.keys(users).map((userId) => (
               <li key={userId}>
-                <span>
-                  <img
-                    src="https://img.icons8.com/?size=30&id=102271&format=png"
-                    alt="Mickey"
-                    style={{ width: "20px", marginRight: "5px" }}
-                  />
-                  {users[userId].pseudo}
-                </span>
+                <div id="PseudoUser">
+                  <span>
+                    <img
+                      src="https://img.icons8.com/?size=30&id=102271&format=png"
+                      alt="Mickey"
+                      style={{ width: "20px", marginRight: "5px" }}
+                    />
+                    {users[userId].pseudo}
+                  </span>
+                </div>
                 <div id="bouton_users">
                   {!users[userId].admin ? (
                     <button

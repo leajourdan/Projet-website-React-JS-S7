@@ -94,9 +94,16 @@ h1 {
   background-color: #2980b9;
 }
 
-.parcours_error_message {
+.error_message {
   color: red;
   margin-top: 10px;
+}
+
+.message{
+  margin-top: 5px;
+  color: red;
+  background-color: white;
+  border-radius: 40px;
 }
 .parcours_summary {
   background: linear-gradient(145deg, #e0eafc, #f0e6ff);

@@ -29,12 +29,15 @@ function Liste_Attraction({ setPage }) {
   useEffect(() => {
     displayAttractions();
     checkIfAdmin();
+    setPseudo(localStorage.getItem("pseudo"));
+
     // Vérifier si l'utilisateur est un admin
   }, []);
 
   const checkIfAdmin = () => {
     const userRole = localStorage.getItem("isAdmin");
     setIsAdmin(userRole);
+    console.log(isAdmin);
   };
 
   const deleteComment = (commentId) => {
@@ -61,24 +64,7 @@ function Liste_Attraction({ setPage }) {
     xhr.send();
   };
 
-  const identifyUser = (userId) => {
-    let requete = new XMLHttpRequest();
-    requete.onreadystatechange = function () {
-      if (requete.readyState === 4) {
-        if (requete.status === 200) {
-          let Reponse = JSON.parse(requete.responseText);
-          setPseudo(Reponse.pseudo);
-        } else {
-          console.error("Error fetching pseudo:", requete.status);
-        }
-      }
-    };
 
-    requete.open("GET", "https://api.cogform.fr/users/" + userId);
-    requete.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
-    requete.setRequestHeader("Content-Type", "application/json");
-    requete.send();
-  };
 
   return (
     <div className="containerAttraction">
@@ -112,13 +98,15 @@ function Liste_Attraction({ setPage }) {
                             <br></br>
                           </div>
                           <div className="boutonSuppComm">
-                            {isAdmin && (
+                            {isAdmin ? (
                               <button
                                 className="buttonSupp"
                                 onClick={() => deleteComment(e.id)}
                               >
                                 Supprimer
                               </button>
+                            ) : (
+                              ""
                             )}
                           </div>
                         </div>

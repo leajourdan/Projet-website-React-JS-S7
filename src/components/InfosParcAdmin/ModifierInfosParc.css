@@ -45,8 +45,10 @@
   font-size: 22px;
   backdrop-filter: blur(8px);
   border-radius: 40px;
+  display: flex;
+  align-items: center; 
+  justify-content: center; 
 }
-
 .HeaderAdmin Navlink
 
 .ModifInfo{

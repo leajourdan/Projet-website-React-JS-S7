@@ -5,18 +5,20 @@ function AttractionCard(props) {
   let [visible, setVisible] = useState(false);
   const [comment, setComment] = useState(""); // State pour stocker le commentaire
   const [note, setNote] = useState(0);
+  const [pseudoComm, setPseudoComm]=useState("");
 
   const userToken = localStorage.getItem("usertoken");
 
   const handleClick = () => {
-    setVisible(!visible); // visible si visible==true
+    setVisible(!visible); // inverse l'etat de visible
     console.log(visible);
   };
 
   
 
   const postComment = (e) => {
-    e.preventDefault(); // Empêcher le formulaire de soumettre de manière traditionnelle
+    e.preventDefault(); 
+    setPseudoComm(localStorage.getItem("pseudo"));
 
     // Construction des données du commentaire
     const commentData = JSON.stringify({
