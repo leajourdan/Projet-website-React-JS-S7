@@ -9,6 +9,7 @@
 .footer-content {
   display: flex;
   justify-content: space-around;
+
 }
 
 .footer-section {
@@ -17,7 +18,7 @@
 
 .footer-section h3 {
   font-size: 1.2rem;
-  margin-bottom: 10px;
+  margin-bottom: 10px
 }
 
 .footer-section ul {

@@ -17,7 +17,7 @@ background-image: url("/public/Images/Billets.jpg");
 }
 
 h2 {
-  font-family: "Pacifico", cursive;
+  font-family: "Pacifico",sans-serif;
   font-size: 2.5em;
   color: #34495e;
   margin-bottom: 20px;
