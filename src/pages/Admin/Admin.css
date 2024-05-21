@@ -136,11 +136,11 @@ h1 {
 }
 
 #ListUsers button {
-  border: none;
   padding: 8px 15px;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.3s;
+  border: solid 2px black;
 }
 
 #Suppr:hover {
@@ -155,11 +155,11 @@ h1 {
 }
 
 #Suppr {
-  background-color: #dc3545;
+  background-color: #ffffff;
 }
 
 #Promote {
-  background-color: blueviolet;
+  background-color: rgb(255, 255, 255);
 }
 #bouton_users {
   justify-content: flex-end;
@@ -187,6 +187,5 @@ h1 {
   margin-top: 20px;
   margin-bottom: 20px;
   text-align: center;
-    overflow-y: scroll;
-
+  overflow-y: scroll;
 }
