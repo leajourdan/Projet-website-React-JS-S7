@@ -5,8 +5,6 @@ import "./Liste_Attraction.css";
 function Liste_Attraction({ setPage }) {
   const [attractions, setAttractions] = useState([]);
   const [message, setMessage] = useState("");
-  const [isAdmin, setIsAdmin] = useState(false); // Etat pour vérifier si l'utilisateur est admin
-  const [pseudo, setPseudo] = useState("");
   const displayAttractions = () => {
     let requete = new XMLHttpRequest();
     requete.onreadystatechange = function () {
@@ -28,17 +26,9 @@ function Liste_Attraction({ setPage }) {
 
   useEffect(() => {
     displayAttractions();
-    checkIfAdmin();
-    setPseudo(localStorage.getItem("pseudo"));
-
-    // Vérifier si l'utilisateur est un admin
   }, []);
-
-  const checkIfAdmin = () => {
-    const userRole = localStorage.getItem("isAdmin");
-    setIsAdmin(userRole);
-    console.log(isAdmin);
-  };
+  const userRole = localStorage.getItem("ADMIN");
+  console.log("admin?",userRole);
 
   const deleteComment = (commentId) => {
     const userToken = localStorage.getItem("usertoken");
@@ -64,8 +54,6 @@ function Liste_Attraction({ setPage }) {
     xhr.send();
   };
 
-
-
   return (
     <div className="containerAttraction">
       <ul>
@@ -83,22 +71,17 @@ function Liste_Attraction({ setPage }) {
               commentaires={
                 <ul>
                   {attraction.commentaires.map((e, index) => {
-                    /* useEffect(() => {
-                    identifyUser(e.user_id);
-                     }, []);*/
                     return (
                       <li key={index}>
                         <div className="comm">
                           <div className="corpsComm">
-                            <div>
-                              {pseudo} a écrit: {e.commentaire}
-                            </div>
+                            <div>{e.commentaire}</div>
                             <span></span>
                             <div>- Note: {e.note}/5 </div>
                             <br></br>
                           </div>
                           <div className="boutonSuppComm">
-                            {isAdmin ? (
+                            {userRole === "true" ? (
                               <button
                                 className="buttonSupp"
                                 onClick={() => deleteComment(e.id)}

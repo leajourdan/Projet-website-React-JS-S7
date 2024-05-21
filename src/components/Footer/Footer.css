@@ -30,6 +30,10 @@
   margin-bottom: 5px;
   cursor: pointer;
 }
+.footer-section ul li:hover {
+  text-decoration: underline;
+  
+}
 
 .footer-bottom {
   margin-top: 20px;

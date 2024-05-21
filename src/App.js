@@ -20,6 +20,7 @@ function App() {
     if (userToken) {
       // Supprimer le token utilisateur du stockage local
       localStorage.removeItem("usertoken");
+      localStorage.removeItem("ADMIN");
     }
   }, []);
   return (

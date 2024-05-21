@@ -13,3 +13,7 @@ img {
 img:hover {
   cursor: pointer;
 }
+.Title h2:hover{
+border: solid 2px white;
+border-radius: 40px;
+}
