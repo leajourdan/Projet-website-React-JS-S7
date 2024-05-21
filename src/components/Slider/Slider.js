@@ -50,25 +50,25 @@ function Slider() {
             className="slide first"
             lienImage="./Images/Hotel.jpg"
             nom="Réserver un hôtel"
-            lienPage="https://www.youtube.com"
+            lienPage="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D"
           />
           <Slide
             className="slide"
             lienImage="./Images/Billets.jpg"
             nom="Billets"
-            lienPage="https://www.youtube.com"
+            lienPage="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D"
           />
           <Slide
             className="slide"
             lienImage="./Images/Parcours.jpg"
             nom="Personnaliser son parcours"
-            lienPage="https://www.youtube.com"
+            lienPage="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D"
           />
           <Slide
             className="slide"
             lienImage="./Images/Spectacles.jpg"
             nom="Spectacles"
-            lienPage="https://www.youtube.com"
+            lienPage="https://www.youtube.com/watch?v=dQw4w9WgXcQ&pp=ygUXbmV2ZXIgZ29ubmEgZ2l2ZSB5b3UgdXA%3D"
           />
 
           <div className="navigation-auto">
