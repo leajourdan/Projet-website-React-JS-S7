@@ -160,11 +160,19 @@ const Parcours = () => {
             <img src={attraction.image} alt={attraction.nom} />
             <span>{attraction.nom}</span>
             {EstDansParcours(attraction.id) ? (
-              <button onClick={() => EnleverduParcours(attraction.id)}>
+              <button
+                className="ajouter_suppr"
+                id="suppr"
+                onClick={() => EnleverduParcours(attraction.id)}
+              >
                 Supprimer du Parcours
               </button>
             ) : (
-              <button onClick={() => AjouterAuParcours(attraction)}>
+              <button
+                className="ajouter_suppr"
+                id="ajouter"
+                onClick={() => AjouterAuParcours(attraction)}
+              >
                 Ajouter au Parcours
               </button>
             )}
@@ -173,7 +181,7 @@ const Parcours = () => {
       </div>
 
       <div className="parcours_summary">
-        <h2>Résumé du Parcours</h2>
+        <h3>Résumé du Parcours</h3>
         <p>Temps d'attente total : {calculerTempsAttente()} minutes</p>
         <p>Durée totale : {calculerDureeTotale()} minutes</p>
         <p>Âge minimum requis : {calculerAgeMinimum()} ans</p>

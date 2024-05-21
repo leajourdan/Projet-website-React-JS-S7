@@ -71,7 +71,6 @@ function Form(props) {
       xhr.onreadystatechange = () => {
         if (xhr.readyState === 4 && xhr.status === 200) {
           localStorage.setItem("user_parcours", xhr.response);
-          console.log(localStorage.getItem("user_parcours"));
         }
       };
       xhr.send();
@@ -90,14 +89,13 @@ function Form(props) {
       // Handle error response from the server
     }
   };
-  
 
   return (
     <div className="form">
       <div className="wrapper">
         <button
           className="bouton_retour"
-          onClick={(e) => props.setPage("form")}
+          onClick={(e) => props.setPage("home")}
         >
           <img src="/Images/back.png" alt="back" />
           Retour

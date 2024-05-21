@@ -14,7 +14,7 @@
   background-image: url("/public/Images/Parcours.jpg");
   background-size: cover;
   background-position: center;
-  height: 900px;
+  height: auto;
 }
 
 h1 {
@@ -79,19 +79,24 @@ h1 {
   margin-top: 20px;
 }
 
-.parcours_buttons button {
-  background-color: #3498db;
-  color: white;
+.ajouter_suppr {
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   font-size: 1em;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, color 0.3s; /* Ajoutez la couleur au survol à la transition */
 }
 
-.parcours_buttons button:hover {
-  background-color: #2980b9;
+#suppr:hover {
+  background-color: #ff0000;
+  color: white; /* Définissez la couleur du texte au survol */
+}
+#ajouter:hover {
+  background-color: #3e94f6;
+  color: white; /* Définissez la couleur du texte au survol */
 }
 
 .error_message {
@@ -99,7 +104,7 @@ h1 {
   margin-top: 10px;
 }
 
-.message{
+.message {
   margin-top: 5px;
   color: red;
   background-color: white;
