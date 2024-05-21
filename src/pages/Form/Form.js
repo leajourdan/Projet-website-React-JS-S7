@@ -98,7 +98,7 @@ function Form(props) {
       <div className="wrapper">
         <button
           className="bouton_retour"
-          onClick={(e) => props.setPage("form")}
+          onClick={(e) => props.setPage("home")}
         >
           <img src="/Images/back.png" alt="back" />
           Retour

@@ -3,6 +3,7 @@ import "./ModifierTarif.css";
 
 function ModifierTarif({ setPage }) {
   const TarifId = localStorage.getItem("TarifId");
+  
 
   const [formData, setFormData] = useState({
     nom: "",
@@ -79,6 +80,7 @@ function ModifierTarif({ setPage }) {
           }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
           console.error("Failed to modify Tarif. Status: ", xhr.status);
+          
         }
       }
     };
@@ -100,6 +102,7 @@ function ModifierTarif({ setPage }) {
           }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
           console.error("Failed to delete Tarif. Status: ", xhr.status);
+          console.log("tarif id", TarifId);
         }
       }
     };

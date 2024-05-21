@@ -55,7 +55,7 @@ function ModifierInfosParc({ setPage }) {
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
-          setMessage("Infos modifiées");
+          setMessage("Informations modifiées");
         } else {
           console.error("Failed to modify Info. Status: ", xhr.status);
         }
@@ -84,17 +84,18 @@ function ModifierInfosParc({ setPage }) {
       <div className="HeaderAdmin">
         <h1>Page Administrateur</h1>
         <div className="navbarAdmin">
+          <a href="#ModifierInfosParc">Informations sur le parc</a>
+
           <a href="#AjouterAttraction"> Gestion des attractions</a>
           <a href="#AjouterTarif"> Tarifs</a>
           <a href="#ListeUsers"> Gestion des utilisateurs</a>
-          <a href="#ModifierInfosParc">Informations sur le parc</a>
           <a onClick={() => setPage("home")}> Accueil</a>
         </div>
       </div>
       <div id="ModifierInfosParc">
         <div className="wrapperModifier">
           <form action="#" className="myinfo" onSubmit={handleSubmit}>
-            <h2 id="Modifierinfo">Modifier les information sur le parc</h2>
+            <h2 id="Modifierinfo">Modifier les informations sur le parc</h2>
 
             <div className="input-fieldModifier">
               <label htmlFor="nom">Nom du parc</label>
