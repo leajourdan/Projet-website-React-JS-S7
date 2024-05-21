@@ -69,7 +69,7 @@ h2 {
   border: none;
   outline: none;
   font-size: 16px;
-  color: #fff;
+  color: #030303;
 }
 
 .input-field input:focus ~ label,
@@ -92,7 +92,7 @@ h2 {
   display: flex;
 }
 
-button {
+ button {
   background: #fff;
   color: #000;
   font-weight: 600;
@@ -113,7 +113,9 @@ button:hover {
 .registerForm {
   text-align: center;
   margin-top: 30px;
-  color: #fff;
+  color: #040404;
+  font-weight:bold;
+  font-size: medium;
 }
 
 .sinscrire:hover {

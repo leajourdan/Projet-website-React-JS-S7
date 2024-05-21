@@ -78,7 +78,9 @@ function Form(props) {
       var userInfo = JSON.parse(request.responseText);
       if (userInfo.admin == true) {
         props.setPage("admin");
+        localStorage.setItem("ADMIN", userInfo.admin);
       } else {
+        localStorage.setItem("ADMIN", userInfo.admin);
         props.setPage("home");
         console.log("Utilisateur connecté en tant que: " + userInfo.pseudo);
       }
@@ -110,7 +112,7 @@ function Form(props) {
             <input type="password" placeholder="Mot de passe" required />
           </div>
 
-          <button type="submit">Se connecter</button>
+          <button type="submit"  className="seConnecter">Se connecter</button>
 
           <div className="registerForm">
             <p>Vous n'avez pas de compte?</p>
