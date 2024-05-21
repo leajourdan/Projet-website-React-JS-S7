@@ -38,7 +38,7 @@ function ModifierAttraction({ setPage }) {
           duree: data.duree.toString(),
           age_minimum: data.age_minimum.toString(),
           image: data.image,
-          commentaires: data.commentaires.join(", "),
+          commentaires: data.commentaires.join(", "), //On ajoute une virgule à la fin pour discriminer entre les commentaires (séparations)
         });
       }
     };
@@ -59,9 +59,9 @@ function ModifierAttraction({ setPage }) {
       status: true,
       duree: parseInt(duree, 10),
       age_minimum: parseInt(age_minimum, 10),
-      date_creation: "2024-05-14",
+      date_creation: "2024-05-14", //On fixe la date pour des question de simplicité
       image,
-      accessibilite: 0,
+      accessibilite: 0, //De même
       commentaires: [],
       id: 0,
       attente: 0,
@@ -91,7 +91,7 @@ function ModifierAttraction({ setPage }) {
     xhr.send(data);
   };
 
-  const deleteAttraction = () => {
+  const SupprimerAttraction = () => {
     const userToken = localStorage.getItem("usertoken");
 
     var xhr = new XMLHttpRequest();
@@ -105,7 +105,10 @@ function ModifierAttraction({ setPage }) {
             setPage("admin");
           }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
-          console.error("Failed to delete attraction. Status: ", xhr.status);
+          console.error(
+            "Erreur dans la suppresion de l'attraction. Status: ",
+            xhr.status
+          );
         }
       }
     };
@@ -118,7 +121,7 @@ function ModifierAttraction({ setPage }) {
     xhr.send();
   };
 
-  const handleChange = (e) => {
+  const GérerChangement = (e) => {
     const { name, value } = e.target;
     setFormData({
       ...formData,
@@ -152,7 +155,7 @@ function ModifierAttraction({ setPage }) {
                 type="text"
                 name="nom"
                 value={formData.nom}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -162,7 +165,7 @@ function ModifierAttraction({ setPage }) {
                 type="text"
                 name="description"
                 value={formData.description}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -173,7 +176,7 @@ function ModifierAttraction({ setPage }) {
                 type="number"
                 name="duree"
                 value={formData.duree}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -186,7 +189,7 @@ function ModifierAttraction({ setPage }) {
                 type="number"
                 name="age_minimum"
                 value={formData.age_minimum}
-                onChange={handleChange}
+                onChange={GérerChangement}
               />
             </div>
             <div className="input-fieldModifier">
@@ -196,7 +199,7 @@ function ModifierAttraction({ setPage }) {
                 type="url"
                 name="image"
                 value={formData.image}
-                onChange={handleChange}
+                onChange={GérerChangement}
               />
             </div>
           </div>
@@ -207,7 +210,7 @@ function ModifierAttraction({ setPage }) {
             <button
               type="button"
               className="buttonSupp"
-              onClick={deleteAttraction}
+              onClick={SupprimerAttraction}
             >
               Supprimer
             </button>

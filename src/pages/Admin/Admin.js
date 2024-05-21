@@ -12,14 +12,17 @@ function Admin({ setPage }) {
   const userToken = localStorage.getItem("usertoken");
 
   const handleAttractionClick = (attractionId) => {
+    //FcT qui permet de rediriger l'admin vers la page de modification de l'attraction cliquée
     localStorage.setItem("attractionId", attractionId);
     setPage("ModifierAttraction");
   };
   const handleTarifClick = (TarifId) => {
+    //même chose pour le tarif
     localStorage.setItem("TarifId", TarifId);
     setPage("ModifierTarif");
-  }; // Changer la page vers ModifierTarif
+  };
   useEffect(() => {
+    // au chargement de la page on affiche les attraction, utilisateurs et tarifs enregistré dans l'API
     displayAttractions(userToken);
     displayUsers(userToken);
     displayTarifs(userToken);
@@ -36,7 +39,7 @@ function Admin({ setPage }) {
           // Convertir la liste d'utilisateurs en un objet où les clés sont les identifiants des utilisateurs
           let usersObject = {};
           userList.forEach((user) => {
-            usersObject[user.id] = user;
+            usersObject[user.id] = user; // pour chaque utilisateur dans l'API , on le remplit dans userList avec son pseudo et son id
           });
           setUsers(usersObject);
         } else {
@@ -52,9 +55,10 @@ function Admin({ setPage }) {
     xhr.send();
   };
 
-  const handleDeleteUser = (userId) => {
+  const SupprimerUser = (userId) => {
+    //Fct qui permet de supprimer l'utilisateur de la ligne concernée
     var xhr = new XMLHttpRequest();
-    let uri = `https://api.cogform.fr/users/` + userId.toString();
+    let uri = `https://api.cogform.fr/users/` + userId.toString(); //userId est un entier
 
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
@@ -73,7 +77,7 @@ function Admin({ setPage }) {
     xhr.send();
   };
 
-  const handlePromoteToAdmin = (userId) => {
+  const PromouvoirUser = (userId) => {
     // Promouvoir l'utilisateur avec l'ID userId en tant qu'administrateur
     var xhr = new XMLHttpRequest();
     let uri = `https://api.cogform.fr/set_admin/` + userId.toString();
@@ -216,15 +220,12 @@ function Admin({ setPage }) {
                   </span>
                 </div>
                 <div id="bouton_users">
-                  {!users[userId].admin ? (
-                    <button
-                      id="Promote"
-                      onClick={() => handlePromoteToAdmin(userId)}
-                    >
+                  {!users[userId].admin ? ( // si admin est false on affiche la bouton promouvoir
+                    <button id="Promote" onClick={() => PromouvoirUser(userId)}>
                       Promouvoir en admin
                     </button>
                   ) : null}
-                  <button id="Suppr" onClick={() => handleDeleteUser(userId)}>
+                  <button id="Suppr" onClick={() => SupprimerUser(userId)}>
                     Supprimer
                   </button>
                 </div>

@@ -12,7 +12,7 @@ const Parcours = () => {
   useEffect(() => {
     const token = localStorage.getItem("usertoken");
     if (token) {
-      EstConnecte(true);
+      EstConnecte(true); //On vérifie que l'utilisateur est connecté avant d'afficher les attractions
       AfficherAttractions();
     } else {
       EstConnecte(false);
@@ -38,7 +38,7 @@ const Parcours = () => {
   const AjouterAuParcours = (attraction) => {
     const updatedParcours = [
       ...userParcours,
-      { attraction, order: userParcours.length + 1 },
+      { attraction, order: userParcours.length + 1 }, //On incrément l'ordre des attractions dans le parcours
     ];
     setUserParcours(updatedParcours);
     localStorage.setItem("user_parcours", JSON.stringify(updatedParcours));
@@ -68,7 +68,7 @@ const Parcours = () => {
   const EnleverduParcours = (attractionId) => {
     const updatedParcours = userParcours.filter(
       (item) => item.attraction.id !== attractionId
-    );
+    ); //On crée une variable qui contient toutes les attractions sauf celle que l'on veut supprimer (l'ID est unique et permet donc de discriminer)
     setUserParcours(updatedParcours);
     localStorage.setItem("user_parcours", JSON.stringify(updatedParcours));
 
@@ -84,8 +84,9 @@ const Parcours = () => {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
           updatedParcours.forEach((item, index) => {
+            //Ici on utilise une méthode trop complexe pour rien, on aurait pu utiliser le Delete attraction de l'API mais je ne l'avais pas vu
             const postXhr = new XMLHttpRequest();
-            postXhr.open("POST", "https://api.cogform.fr/parcours", true);
+            postXhr.open("POST", "https://api.cogform.fr/parcours", true); //Donc on reset le parcours et on ajoute toutes les attractions sauf celle qu'on veut retirer (on l'a stocké précédemment)
             postXhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
             postXhr.setRequestHeader("Content-Type", "application/json");
             postXhr.setRequestHeader(
@@ -144,6 +145,7 @@ const Parcours = () => {
   };
 
   if (!isAuthenticated) {
+    //On force l'utilisateur à se connecter pour afficher la page parcours
     return (
       <div className="page_vide">
         <p>Vous devez être connecté pour créer votre parcours.</p>

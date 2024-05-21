@@ -3,11 +3,10 @@ import "./ModifierTarif.css";
 
 function ModifierTarif({ setPage }) {
   const TarifId = localStorage.getItem("TarifId");
-  
 
   const [formData, setFormData] = useState({
     nom: "",
-    prix:"",
+    prix: "",
     description: "",
   });
 
@@ -27,13 +26,12 @@ function ModifierTarif({ setPage }) {
     xhr.open("GET", uri);
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
 
-
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4 && xhr.status === 200) {
         const data = JSON.parse(xhr.responseText);
-        data.forEach(element => {
-          if (element.id==TarifId){
-            dataTarif=element;
+        data.forEach((element) => {
+          if (element.id == TarifId) {
+            dataTarif = element;
           }
         });
         setFormData({
@@ -46,11 +44,7 @@ function ModifierTarif({ setPage }) {
     xhr.send();
   };
 
-  const ModifierTarif = ({
-    nom,
-    prix,
-    description,
-  }) => {
+  const ModifierTarif = ({ nom, prix, description }) => {
     var data = JSON.stringify({
       nom,
       prix,
@@ -58,7 +52,6 @@ function ModifierTarif({ setPage }) {
       status: true,
       type: 0,
       id: TarifId,
-   
     });
     const userToken = localStorage.getItem("usertoken");
 
@@ -80,16 +73,15 @@ function ModifierTarif({ setPage }) {
           }, 2000); // Afficher le message pendant 2 secondes avant de rediriger
         } else {
           console.error("Failed to modify Tarif. Status: ", xhr.status);
-          
         }
       }
     };
     xhr.send(data);
   };
 
-  const deleteTarif = () => {
+  const SupprimerTarif = () => {
     const userToken = localStorage.getItem("usertoken");
-
+    uri = "https://api.cogform.fr/tarif/";
     var xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
       if (this.readyState === 4) {
@@ -107,7 +99,7 @@ function ModifierTarif({ setPage }) {
       }
     };
 
-    xhr.open("DELETE", uri + TarifId);
+    xhr.open("DELETE", uri + TarifId.toString());
     xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.setRequestHeader("Authorization", "Bearer " + userToken);
@@ -115,7 +107,8 @@ function ModifierTarif({ setPage }) {
     xhr.send();
   };
 
-  const handleChange = (e) => {
+  const GérerChangement = (e) => {
+    //A chaque input dans la case ça remplit une variable qui va servir à l'envoi
     const { name, value } = e.target;
     setFormData({
       ...formData,
@@ -123,7 +116,8 @@ function ModifierTarif({ setPage }) {
     });
   };
 
-  const handleSubmit = (e) => {
+  const GérerEnvoi = (e) => {
+    // On envoit la variable remplit par Gérer Changement
     e.preventDefault();
     ModifierTarif({
       ...formData,
@@ -137,7 +131,7 @@ function ModifierTarif({ setPage }) {
           <img src="/Images/back.png" alt="back" />
           Retour
         </button>
-        <form action="#" className="mytarif" onSubmit={handleSubmit}>
+        <form action="#" className="mytarif" onSubmit={GérerEnvoi}>
           <h2 id="Modifiertarif">Modifier le tarif</h2>
 
           <div className="part">
@@ -148,7 +142,7 @@ function ModifierTarif({ setPage }) {
                 type="text"
                 name="nom"
                 value={formData.nom}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -159,7 +153,7 @@ function ModifierTarif({ setPage }) {
                 type="number"
                 name="prix"
                 value={formData.prix}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -170,7 +164,7 @@ function ModifierTarif({ setPage }) {
                 type="text"
                 name="description"
                 value={formData.description}
-                onChange={handleChange}
+                onChange={GérerChangement}
                 required
               />
             </div>
@@ -179,7 +173,11 @@ function ModifierTarif({ setPage }) {
             <button type="submit" className="buttonModif">
               Enregistrer les modifications
             </button>
-            <button type="button" className="buttonSupp" onClick={deleteTarif}>
+            <button
+              type="button"
+              className="buttonSupp"
+              onClick={SupprimerTarif}
+            >
               Supprimer
             </button>
           </div>

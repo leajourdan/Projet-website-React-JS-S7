@@ -5,7 +5,7 @@ function InfoParc(props) {
   const [info, setInfo] = useState([]);
 
   useEffect(() => {
-    const fetchInfo = () => {
+    const RecupInfo = () => {
       const xhr = new XMLHttpRequest();
       const uri = "https://api.cogform.fr/parc";
 
@@ -20,13 +20,13 @@ function InfoParc(props) {
         }
       };
 
-      xhr.open("GET", uri); //Requete GET, comme d'hab
+      xhr.open("GET", uri); //Requete GET, comme d'habitude
       xhr.setRequestHeader("X-API-Key", "EqzZSuGeyMziQ_hMtnmC");
       xhr.setRequestHeader("Content-Type", "application/json");
       xhr.send();
     };
 
-    fetchInfo();
+    RecupInfo();
   }, []);
   return (
     <div className="InfosParc">

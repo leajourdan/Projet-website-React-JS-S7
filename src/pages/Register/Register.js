@@ -4,7 +4,7 @@ import "./Register.css";
 function Register(props) {
   let uri = "https://api.cogform.fr/users";
   const users = document.getElementById("users");
-  const handleClick = () => {
+  const GérerEnvoi = () => {
     const sendUser = (pseudo, mail, password) => {
       var data = JSON.stringify({
         pseudo: pseudo,
@@ -21,7 +21,7 @@ function Register(props) {
     const form = document.getElementById("myform");
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      sendUser(e.target[0].value, e.target[1].value, e.target[2].value);
+      sendUser(e.target[0].value, e.target[1].value, e.target[2].value); //On récupère les champs du formulaire pour les envoyer à l'API
       props.setPage("form");
     });
   };
@@ -48,7 +48,7 @@ function Register(props) {
             <div className="input-field">
               <input type="password" placeholder="Mot de passe" required />
             </div>
-            <button type="submit" onClick={handleClick}>
+            <button type="submit" onClick={GérerEnvoi}>
               S'inscrire
             </button>
           </form>
