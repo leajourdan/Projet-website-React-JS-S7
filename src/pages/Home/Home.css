@@ -3,7 +3,6 @@
   background-size: cover;
 }
 
-
 .Texte p {
   color: white;
 }
@@ -30,15 +29,10 @@
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
 }
-<<<<<<< HEAD
-.Chirac {
-  display: flex;
-}
-=======
 
 .Chirac {
   display: flex;
-  
+
   justify-content: center;
 }
 
@@ -62,10 +56,9 @@
   font-family: Arial, Helvetica, sans-serif;
 
   padding: 20px;
- 
+
   display: flex;
   flex-direction: column;
   align-items: center;
   margin-left: 5%;
 }
->>>>>>> 96f222004dc81d4820d03f6d2782db3391d20cf2

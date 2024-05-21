@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 import Form from "./pages/Form/Form";
 import Register from "./pages/Register/Register";
@@ -13,7 +13,15 @@ import Parcours from "./pages/Parcours/Parcours";
 import Footer from "./components/Footer/Footer";
 function App() {
   const [page, setPage] = useState("home");
+  useEffect(() => {
+    // Vérifier si le token utilisateur est présent dans le stockage local
+    const userToken = localStorage.getItem("usertoken");
 
+    if (userToken) {
+      // Supprimer le token utilisateur du stockage local
+      localStorage.removeItem("usertoken");
+    }
+  }, []);
   return (
     <div className="site">
       <div className="header">
