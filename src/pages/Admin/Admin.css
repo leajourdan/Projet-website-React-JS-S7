@@ -164,6 +164,7 @@ h1 {
 #bouton_users {
   justify-content: flex-end;
   display: flex;
+  backdrop-filter: blur (8px);
 }
 
 /*========================Tarifs======================*/
