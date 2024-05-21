@@ -71,7 +71,6 @@ function Form(props) {
       xhr.onreadystatechange = () => {
         if (xhr.readyState === 4 && xhr.status === 200) {
           localStorage.setItem("user_parcours", xhr.response);
-          console.log(localStorage.getItem("user_parcours"));
         }
       };
       xhr.send();
