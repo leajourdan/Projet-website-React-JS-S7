@@ -1,0 +1,22 @@
+h1 {
+  text-align: center;
+}
+
+h1 a {
+  text-decoration: none;
+}
+.buttonHeader {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.hautHeader {
+  display: flex;
+}
+.App {
+  background-image: url("/public/Images/HeaderBanner.jpg");
+  background-position: center;
+  background-size: cover;
+  border-bottom: solid 2px black;
+}
+

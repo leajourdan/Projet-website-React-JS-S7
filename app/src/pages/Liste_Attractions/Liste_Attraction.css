@@ -1,0 +1,23 @@
+.containerAttraction {
+  padding: 50px 0px 0px;
+  margin: 0px 0px 50px;
+  background-image: url("/public/Images/HeaderBanner.jpg");
+  background-position: center;
+  background-size: cover;
+}
+.card {
+  margin: 0px;
+  padding: 0px;
+  padding-left: 0;
+}
+.container {
+  padding: 15px 15px 40px 15px;
+  margin: 15px 25px;
+  display: flex;
+  border-radius: 8px;
+ 
+}
+
+.comm {
+  display: flex;
+}

@@ -1,0 +1,19 @@
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow-x: hidden; /* bloque le scroll sur x */
+  overflow-y: scroll; /* autorise le scroll sur y*/
+  top: 0;
+  position: inherit;
+}
+.header {
+  display: block;
+  text-align: center;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;  /* hehe ca marche*/
+}

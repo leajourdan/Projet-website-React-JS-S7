@@ -1,0 +1,191 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap"); /* Open Sans, police sans serif crée en 2010*/
+
+.input-fieldAdmin input::placeholder {
+  color: #ffffff;
+}
+
+/* ========================== NavBar de la page Amin ===========================*/
+.navbarAdmin {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.navbarAdmin a:hover {
+  background-color: #fff;
+  color: #fff;
+  border-color: #fff;
+  border-radius: 40px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbarAdmin a {
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+  background-color: transparent;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+}
+/*==========================Page Admin=============================*/
+.page-admin {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  position: absolute;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.adm {
+  justify-content: space-between;
+  margin-top: 0;
+  display: flex;
+  background: url("/public/Images/AjouterAttraction3.jpg"), #000;
+  background-position: center;
+  background-size: cover;
+}
+
+/*============================Liste Attractions==========================*/
+.ListeAttractionAdmin {
+  width: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  margin-left: 10%;
+  margin-right: 5%;
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  overflow-y: scroll;
+}
+.AjouterAttraction {
+  width: 50%;
+}
+.ListeAttractionAdmin .Attraction {
+  display: flex;
+}
+
+.Attraction button {
+  margin-bottom: 5%;
+}
+
+/*===============================Liste Users =========================*/
+.ListeUsers {
+  background: url("/public/Images/Hotel.jpg"), #000;
+  background-position: center;
+  background-size: cover;
+  padding: 20px;
+  height: max-content;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+#ListUsers {
+  overflow-y: scroll;
+  display: flex;
+  justify-content: center;
+}
+.ListeUsers h2 {
+  margin-bottom: 20px;
+  font-size: 30px;
+  color: #ffffff;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+#ListUsers ul {
+  list-style-type: none;
+  padding: 0;
+  justify-content: center;
+}
+
+#ListUsers li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#ListUsers span {
+  display: flex;
+  align-items: center;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#ListUsers span img {
+  width: 20px;
+  height: auto;
+  margin-left: 5px;
+}
+
+#ListUsers button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border: solid 2px black;
+}
+
+#Suppr:hover {
+  background-color: #c82333;
+}
+
+#Promote:hover {
+  background-color: violet;
+}
+#ListUsers button + button {
+  margin-left: 10px;
+}
+
+#Suppr {
+  background-color: #ffffff;
+}
+
+#Promote {
+  background-color: rgb(255, 255, 255);
+}
+#bouton_users {
+  justify-content: flex-end;
+  display: flex;
+  backdrop-filter: blur (8px);
+}
+
+/*========================Tarifs======================*/
+.tarif {
+  justify-content: space-between;
+  margin-top: 0;
+  display: flex;
+  background: url("/public/Images/Billets.jpg"), #000;
+  background-position: center;
+  background-size: cover;
+}
+
+.ListeTarifAdmin {
+  width: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  margin-left: 10%;
+  margin-right: 5%;
+  backdrop-filter: blur(5px);
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  overflow-y: scroll;
+}

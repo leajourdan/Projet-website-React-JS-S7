@@ -1,0 +1,28 @@
+.navbar {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.navbar .navlink button:hover {
+  background-color: #fff;
+  color: #fff;
+  border-color: #fff;
+  border-radius: 40px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.navbar .navlink button {
+  color: #000;
+  border: none;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+  background-color: transparent;
+}
+.lienheb {
+  text-decoration: none;
+}
