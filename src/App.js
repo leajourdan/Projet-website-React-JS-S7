@@ -19,11 +19,12 @@ function App() {
 
     if (userToken) {
       // Supprimer le token utilisateur du stockage local
-      localStorage.removeItem("usertoken");
-      localStorage.removeItem("ADMIN");
+      localStorage.removeItem("usertoken"); // On supprime le token à l'ouverture du site pour se déconnecter
+      localStorage.removeItem("ADMIN"); //Même chose pour le booléen Admin
     }
   }, []);
   return (
+    // Les différentes pages sont gérées par la fonction setPage
     <div className="site">
       <div className="header">
         <Header setPage={setPage} />

@@ -10,7 +10,7 @@ function Slider() {
       setCount((prevCount) => (prevCount % 4) + 1); // Incremente le count de 1 à 4
     }, 4000); // Change de slide toutes les 3 secondes
 
-    return () => clearInterval(interval); // Clean de l'intervalle 
+    return () => clearInterval(interval); // Clean de l'intervalle
   }, []); // crochets vide pour run le useEffect 1 seule fois
 
   return (

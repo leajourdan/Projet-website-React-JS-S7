@@ -7,7 +7,7 @@ function Billets({ setPage }) {
   const [tarifs, setTarifs] = useState([]);
 
   useEffect(() => {
-    const fetchTarifs = () => {
+    const AfficherTarif = () => {
       const xhr = new XMLHttpRequest();
       const uri = "https://api.cogform.fr/tarif";
 
@@ -28,12 +28,11 @@ function Billets({ setPage }) {
       xhr.send();
     };
 
-    fetchTarifs();
+    AfficherTarif();
   }, []);
 
   return (
     <div className="billets">
-
       <h2>Tarifs du Parc</h2>
       <div className="tarifs-container">
         {tarifs.map((tarif) => (

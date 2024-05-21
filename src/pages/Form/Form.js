@@ -4,14 +4,14 @@ import "./Form.css";
 function Form(props) {
   const uri = "https://api.cogform.fr/login";
 
-  const handleSubmit = (e) => {
+  const GérerEnvoi = (e) => {
     e.preventDefault();
     const pseudo = e.target[0].value;
     const password = e.target[1].value;
-    login(pseudo, password);
+    seConnecter(pseudo, password);
   };
 
-  const login = (pseudo, password) => {
+  const seConnecter = (pseudo, password) => {
     const data = JSON.stringify({
       pseudo: pseudo,
       password: password,
@@ -20,7 +20,7 @@ function Form(props) {
     const xhr = new XMLHttpRequest();
     xhr.addEventListener("readystatechange", function (e) {
       if (this.readyState === 4) {
-        handleLoginResponse(JSON.parse(this.responseText));
+        GérerRéponse(JSON.parse(this.responseText));
       }
     });
 
@@ -30,11 +30,10 @@ function Form(props) {
     xhr.send(data);
   };
 
-  const handleLoginResponse = (response) => {
+  const GérerRéponse = (response) => {
     if (response.result) {
       var token = response.token;
       localStorage.setItem("usertoken", token);
-      console.log(token);
       fetchUserInfo(token);
       // Redirect or update UI to indicate successful login
     } else {
@@ -49,7 +48,7 @@ function Form(props) {
     const request = new XMLHttpRequest();
     request.onreadystatechange = function () {
       if (request.readyState === 4) {
-        handleUserInfoResponse(request);
+        GérerRedirection(request);
       }
     };
     request.open("GET", "https://api.cogform.fr/me");
@@ -59,7 +58,7 @@ function Form(props) {
     request.send();
   };
 
-  const handleUserInfoResponse = (request) => {
+  const GérerRedirection = (request) => {
     var token = localStorage.getItem("usertoken");
     if (request.status === 200) {
       const xhr = new XMLHttpRequest();
@@ -77,9 +76,11 @@ function Form(props) {
 
       var userInfo = JSON.parse(request.responseText);
       if (userInfo.admin == true) {
+        //Si l'utilisateur est admin il la redirige vers la page Admin
         props.setPage("admin");
         localStorage.setItem("ADMIN", userInfo.admin);
       } else {
+        //Sinon il va sur la page d'accueil
         localStorage.setItem("ADMIN", userInfo.admin);
         props.setPage("home");
         console.log("Utilisateur connecté en tant que: " + userInfo.pseudo);
@@ -102,7 +103,7 @@ function Form(props) {
           <img src="/Images/back.png" alt="back" />
           Retour
         </button>
-        <form action="#" className="myform" onSubmit={handleSubmit}>
+        <form action="#" className="myform" onSubmit={GérerEnvoi}>
           <h2>Se connecter</h2>
           <p id="ErrorMessage"></p>
           <div className="input-field">
@@ -112,7 +113,9 @@ function Form(props) {
             <input type="password" placeholder="Mot de passe" required />
           </div>
 
-          <button type="submit"  className="seConnecter">Se connecter</button>
+          <button type="submit" className="seConnecter">
+            Se connecter
+          </button>
 
           <div className="registerForm">
             <p>Vous n'avez pas de compte?</p>

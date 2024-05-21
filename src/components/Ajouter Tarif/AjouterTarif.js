@@ -10,12 +10,12 @@ function AjouterTarif(props) {
 
   const uri = "https://api.cogform.fr/tarif";
 
-  const sendTarif = ({ nom,prix, description}) => {
+  const sendTarif = ({ nom, prix, description }) => {
     const data = JSON.stringify({
       nom,
       prix,
       description,
-      status:true,
+      status: true,
       type: 0,
     });
     const userToken = localStorage.getItem("usertoken");
@@ -29,13 +29,12 @@ function AjouterTarif(props) {
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
-          console.log("Tarif added successfully");
-          document.getElementById("ErrorMessage").innerText =
-            "Tarif ajoutée";
+          console.log("Tarif ajouté avec succés!");
+          document.getElementById("ErrorMessage").innerText = "Tarif ajouté";
           // Réinitialiser les valeurs du formulaire après l'ajout
           setFormData({
             nom: "",
-            prix:"",
+            prix: "",
             description: "",
           });
         } else {

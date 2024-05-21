@@ -10,13 +10,14 @@ function ModifierInfosParc({ setPage }) {
   const [message, setMessage] = useState("");
 
   let uri = "https://api.cogform.fr/parc";
-  let dataParc;
+  let dataParc; // on initialise une variable qui contientra les données reçu par l'API
 
   useEffect(() => {
-    fetchTarifDetails();
+    RecupInfosParc(); //On lance la fonction à chaque chargement du composant
   }, []);
 
-  const fetchTarifDetails = () => {
+  const RecupInfosParc = () => {
+    //Fct qui récupère les infos du parc enregistré dans l'API
     const userToken = localStorage.getItem("usertoken");
 
     var xhr = new XMLHttpRequest();
@@ -37,6 +38,7 @@ function ModifierInfosParc({ setPage }) {
   };
 
   const ModifierInfo = ({ nom, description, id }) => {
+    // fct qui permet de modifier les infos du parc
     var data = JSON.stringify({
       nom,
       description,

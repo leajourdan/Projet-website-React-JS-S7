@@ -5,7 +5,7 @@ import "./Liste_Attraction.css";
 function Liste_Attraction({ setPage }) {
   const [attractions, setAttractions] = useState([]);
   const [message, setMessage] = useState("");
-  const displayAttractions = () => {
+  const AfficherAttractions = () => {
     let requete = new XMLHttpRequest();
     requete.onreadystatechange = function () {
       if (requete.readyState === 4) {
@@ -25,12 +25,12 @@ function Liste_Attraction({ setPage }) {
   };
 
   useEffect(() => {
-    displayAttractions();
+    AfficherAttractions();
   }, []);
   const userRole = localStorage.getItem("ADMIN");
-  console.log("admin?",userRole);
+  console.log("admin?", userRole);
 
-  const deleteComment = (commentId) => {
+  const SupprimerCommentaire = (commentId) => {
     const userToken = localStorage.getItem("usertoken");
 
     var xhr = new XMLHttpRequest();
@@ -39,7 +39,7 @@ function Liste_Attraction({ setPage }) {
         if (this.status === 200) {
           console.log("Commentaire supprimé");
           setMessage("Commentaire supprimé");
-          displayAttractions(); // Refresh attractions pour update les comments
+          AfficherAttractions(); // Refresh attractions pour update les comments
         } else {
           console.error("Failed to delete comment. Status: ", xhr.status);
         }
@@ -81,10 +81,10 @@ function Liste_Attraction({ setPage }) {
                             <br></br>
                           </div>
                           <div className="boutonSuppComm">
-                            {userRole === "true" ? (
+                            {userRole === "true" ? ( //Le bouton ne s'affiche que si l'utilisateur est admin
                               <button
                                 className="buttonSupp"
-                                onClick={() => deleteComment(e.id)}
+                                onClick={() => SupprimerCommentaire(e.id)}
                               >
                                 Supprimer
                               </button>
@@ -99,7 +99,7 @@ function Liste_Attraction({ setPage }) {
                 </ul>
               }
               id={attraction.id}
-              updateAttractions={displayAttractions}
+              updateAttractions={AfficherAttractions}
             />
           );
         })}
